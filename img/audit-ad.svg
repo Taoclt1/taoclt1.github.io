@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Score PingCastle passant de 55 à 16">
+  <rect width="640" height="360" fill="#0f141b"/>
+  <g font-family="Space Mono, monospace">
+    <text x="320" y="58" fill="#9fb0c5" font-size="16" text-anchor="middle">PingCastle · score de risque du domaine</text>
+    <circle cx="190" cy="190" r="80" fill="none" stroke="#e7edf5" stroke-opacity=".12" stroke-width="16"/>
+    <circle cx="190" cy="190" r="80" fill="none" stroke="#ef476f" stroke-width="16" stroke-dasharray="276 503" transform="rotate(-90 190 190)"/>
+    <text x="190" y="204" fill="#ef476f" font-size="44" font-weight="700" text-anchor="middle">55</text>
+    <text x="190" y="300" fill="#9fb0c5" font-size="15" text-anchor="middle">avant</text>
+    <text x="320" y="202" fill="#7cc3ff" font-size="34" text-anchor="middle">→</text>
+    <circle cx="450" cy="190" r="80" fill="none" stroke="#e7edf5" stroke-opacity=".12" stroke-width="16"/>
+    <circle cx="450" cy="190" r="80" fill="none" stroke="#3ddc97" stroke-width="16" stroke-dasharray="80 503" transform="rotate(-90 450 190)"/>
+    <text x="450" y="204" fill="#3ddc97" font-size="44" font-weight="700" text-anchor="middle">16</text>
+    <text x="450" y="300" fill="#9fb0c5" font-size="15" text-anchor="middle">après durcissement</text>
+    <text x="320" y="336" fill="#7cc3ff" font-size="13" text-anchor="middle">LDAP signing · LDAPS · LAPS · GPO DC · comptes inactifs</text>
+  </g>
+</svg>

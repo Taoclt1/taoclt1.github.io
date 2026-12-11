@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Contrôleur Wi-Fi, points d'accès et serveur RADIUS">
+  <rect width="640" height="360" fill="#0f141b"/>
+  <g font-family="Space Mono, monospace" font-size="13" text-anchor="middle">
+    <g stroke="#9fb0c5" stroke-width="2" opacity=".8">
+      <line x1="320" y1="110" x2="150" y2="230"/><line x1="320" y1="110" x2="320" y2="230"/><line x1="320" y1="110" x2="490" y2="230"/>
+      <line x1="370" y1="80" x2="500" y2="80" stroke-dasharray="6 5"/>
+    </g>
+    <rect x="260" y="56" width="120" height="54" rx="8" fill="#121a22" stroke="#7cc3ff" stroke-width="2"/>
+    <text x="320" y="88" fill="#7cc3ff" font-weight="700">WLC</text>
+    <rect x="500" y="56" width="110" height="54" rx="8" fill="#121a22" stroke="#9d7cff"/>
+    <text x="555" y="80" fill="#9d7cff">RADIUS</text><text x="555" y="98" fill="#9fb0c5" font-size="11">UDP 1812</text>
+    <g fill="#121a22" stroke="#3ddc97"><rect x="120" y="230" width="60" height="30" rx="6"/><rect x="290" y="230" width="60" height="30" rx="6"/><rect x="460" y="230" width="60" height="30" rx="6"/></g>
+    <g fill="#3ddc97"><text x="150" y="250">AP</text><text x="320" y="250">AP</text><text x="490" y="250">AP</text></g>
+    <g fill="none" stroke="#7cc3ff" opacity=".6"><path d="M128 220 a30 30 0 0 1 44 0"/><path d="M118 210 a45 45 0 0 1 64 0"/><path d="M298 220 a30 30 0 0 1 44 0"/><path d="M288 210 a45 45 0 0 1 64 0"/><path d="M468 220 a30 30 0 0 1 44 0"/><path d="M458 210 a45 45 0 0 1 64 0"/></g>
+    <text x="190" y="310" fill="#9fb0c5">SSID-10 · WPA2-PSK</text><text x="450" y="310" fill="#9fb0c5">SSID-20 · WPA2-Enterprise</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Tickets SOC avec états et criticité">
+  <rect width="640" height="360" fill="#0f141b"/>
+  <g font-family="Space Mono, monospace" font-size="14">
+    <text x="40" y="50" fill="#9fb0c5" font-size="16">SOC N1 · Wazuh → DFIR-IRIS</text>
+    <g fill="#121a22" stroke="#e7edf5" stroke-opacity=".15">
+      <rect x="40" y="70" width="560" height="38" rx="6"/><rect x="40" y="116" width="560" height="38" rx="6"/>
+      <rect x="40" y="162" width="560" height="38" rx="6"/><rect x="40" y="208" width="560" height="38" rx="6"/>
+      <rect x="40" y="254" width="560" height="38" rx="6"/><rect x="40" y="300" width="560" height="38" rx="6"/>
+    </g>
+    <g fill="#e7edf5">
+      <text x="56" y="94">#001 SSH · clé publique</text><text x="56" y="140">#002 Suricata STUN</text>
+      <text x="56" y="186">#003 ajout au groupe sudo</text><text x="56" y="232">#004 SYN → 3389 bloqués</text>
+      <text x="56" y="278">#005 agent déconnecté</text><text x="56" y="324">#006 heure système</text>
+    </g>
+    <g text-anchor="end">
+      <text x="586" y="94" fill="#9fb0c5">FP · clôturé</text><text x="586" y="140" fill="#9fb0c5">FP · clôturé</text>
+      <text x="586" y="186" fill="#9fb0c5">FP · clôturé</text><text x="586" y="232" fill="#ffd166">surveillance</text>
+      <text x="586" y="278" fill="#ef476f">TP · clôturé</text><text x="586" y="324" fill="#9fb0c5">FP · clôturé</text>
+    </g>
+  </g>
+</svg>

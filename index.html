@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tao Chan-Thien-Long — Réseaux & cybersécurité</title>
+<meta name="description" content="Portfolio de Tao Chan-Thien-Long, BUT Réseaux & Télécommunications parcours Cybersécurité, alternant à la CIVIS : audit Active Directory, SIEM, pare-feu, supervision.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===== */
+:root{
+  --paper:#e3ded2; --paper-2:#d3ccbc; --ink:#111111; --muted:#47433c; --rule:rgba(17,17,17,.22);
+  --night:#121211; --night-2:#1e1e1c; --night-3:#2a2a27; --on-night:#f2efe8; --on-night-muted:#b4b0a6;
+  --accent:#ff4f1f;          /* marques, grands chiffres, focus */
+  --accent-ink:#a82c08;      /* accent lisible en petit texte sur papier (≥4.5:1) */
+  --display:"Inter Tight", "Arial Narrow", system-ui, sans-serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --pad:clamp(1.1rem, 4vw, 3.5rem);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.02rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.wrap{padding-inline:max(var(--pad), calc((100% - 1360px) / 2))}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* ===== Header ===== */
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.9rem max(var(--pad), calc((100% - 1360px) / 2));background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule)}
+.top .who{font-family:var(--display);font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.top .who span{color:var(--accent-ink)}
+.top nav{display:flex;gap:clamp(.8rem,2.4vw,2rem);flex-wrap:wrap}
+.top nav a{text-decoration:none;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.top nav a:hover{color:var(--accent-ink)}
+.top nav .cta{border:1px solid var(--ink);padding:.35rem .7rem;border-radius:99px}
+.top nav .cta:hover{background:var(--ink);color:var(--paper)}
+
+/* ===== Hero ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);align-items:end;
+  padding-top:clamp(2.5rem,7vh,5.5rem);padding-bottom:clamp(2.5rem,6vh,4.5rem)}
+.hero .kicker{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;color:var(--muted)}
+.hero .kicker .dot::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#1f9d55;margin-right:.5rem;box-shadow:0 0 0 4px rgba(31,157,85,.2)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,4.3vw,5rem);line-height:.95;letter-spacing:-.045em;margin:1.2rem 0 1.4rem}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.04em;white-space:nowrap}
+.hero h1 .line > span{display:inline-block}
+.hero .role{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.1vw,1.9rem);line-height:1.2;letter-spacing:-.015em;max-width:24ch}
+.hero .role em{font-style:normal;color:var(--accent-ink)}
+.hero-side{border-top:1px solid var(--ink);padding-top:1.4rem}
+.hero .bio{font-size:clamp(1rem,1.25vw,1.13rem);max-width:56ch}
+.hero .bio + .bio{margin-top:.8rem}
+.hero .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 2rem;margin-top:1.6rem;list-style:none}
+.hero .facts li{display:flex;flex-direction:column;border-left:2px solid var(--accent);padding-left:.75rem}
+.hero .facts span{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.hero .facts b{font-weight:600;font-size:.95rem}
+.hero .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.2rem;border-radius:99px;border:1px solid var(--ink);
+  text-decoration:none;font-weight:600;font-size:.95rem;transition:background .25s,color .25s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+
+/* ===== Domaines ===== */
+.domains{display:grid;grid-template-columns:repeat(4,1fr);background:var(--night);color:var(--on-night);border-bottom:1px solid var(--night-3)}
+.domain{display:flex;flex-direction:column;gap:.55rem;padding:2rem 1.4rem 1.9rem;border-right:1px solid var(--night-3);text-decoration:none;color:inherit;transition:background .3s}
+.domain:first-child{padding-left:0}
+.domain:last-child{border-right:0}
+.domain:hover{background:var(--night-2)}
+.domain .k{font:500 .72rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.domain h3{font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.15;letter-spacing:-.01em}
+.domain p{color:var(--on-night-muted);font-size:.9rem;max-width:34ch}
+.domain .go{margin-top:auto;padding-top:.6rem;font:600 .78rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--on-night)}
+.domain:hover .go{color:var(--accent)}
+
+/* ===== Section nuit : méthode ===== */
+.night{background:var(--night);color:var(--on-night)}
+.method{padding-block:clamp(3.5rem,8vh,6.5rem)}
+.method h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,6.4rem);line-height:.95;letter-spacing:-.04em;max-width:18ch}
+.method h2 em{font-style:normal;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3.5rem;counter-reset:s}
+.steps li{list-style:none;border-top:1px solid #3a3936;padding-top:1.1rem}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--accent);font-size:.85rem}
+.steps h3{font-family:var(--display);font-size:1.5rem;margin:.6rem 0 .5rem}
+.steps p{color:var(--on-night-muted)}
+
+/* ===== Index des projets ===== */
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;padding-top:clamp(4rem,10vh,7rem);padding-bottom:1.6rem;border-bottom:1px solid var(--ink)}
+.section-head h2{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,8vw,7rem);line-height:.9;letter-spacing:-.045em}
+.section-head h2 sup{font-family:var(--mono);font-size:.9rem;letter-spacing:0;vertical-align:top;color:var(--accent-ink);margin-left:.3rem}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{font:600 .74rem var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:.45rem .8rem;border-radius:99px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+
+.index{list-style:none}
+.row{border-bottom:1px solid var(--rule);scroll-margin-top:4.5rem}
+.row[hidden]{display:none}
+.row > button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;
+  grid-template-columns:4.2rem minmax(0,1fr) minmax(0,15rem) 6rem 2rem;gap:1.2rem;align-items:baseline;padding:1.35rem 0;transition:padding .35s var(--ease)}
+.row > button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.row .n{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.row .t{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.6vw,2.1rem);line-height:1.08;letter-spacing:-.02em}
+.row .ctx{font-size:.88rem;color:var(--muted)}
+.row .yr{font-family:var(--mono);font-size:.8rem;text-align:right}
+.row .plus{justify-self:end;width:1.4rem;height:1.4rem;position:relative}
+.row .plus::before,.row .plus::after{content:"";position:absolute;inset:50% 0 auto;height:2px;background:currentColor;transition:transform .35s var(--ease)}
+.row .plus::after{transform:rotate(90deg)}
+.row.open .plus::after{transform:rotate(0)}
+.row > button:hover .t{color:var(--accent-ink)}
+.row > button:hover{padding-left:.6rem}
+.row .metric-badge{display:inline-block;margin-left:.6rem;font:600 .72rem var(--mono);color:var(--accent-ink);vertical-align:middle;letter-spacing:.02em}
+
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.row.open .panel{grid-template-rows:1fr}
+.panel > div{overflow:hidden}
+.panel-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2.4rem;padding:.4rem 0 2.4rem 5.4rem}
+.panel figure{background:var(--night);border-radius:4px;overflow:hidden;aspect-ratio:16/9}
+.panel figure img{width:100%;height:100%;object-fit:cover}
+.panel .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1rem}
+.panel .tags li{list-style:none;font:500 .72rem var(--mono);background:var(--ink);color:var(--paper);border-radius:99px;padding:.28rem .65rem}
+.panel .desc{font-size:1.02rem}
+.panel ul.list{margin:1rem 0 0 1.1rem}
+.panel ul.list li{margin-bottom:.35rem}
+.panel ul.list li::marker{color:var(--accent)}
+.panel .refl{margin-top:1.3rem;padding:1rem 1.1rem;background:var(--night);color:var(--on-night);border-left:3px solid var(--accent)}
+.panel .refl .mono{color:var(--on-night-muted)}
+.panel .refl p:first-child{margin-bottom:.35rem}
+.panel .proofs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.panel .proofs a{font:600 .8rem var(--sans);text-decoration:none;border:1px solid var(--ink);border-radius:99px;padding:.45rem .85rem}
+.panel .proofs a:hover{background:var(--ink);color:var(--paper)}
+
+/* aperçu flottant (souris uniquement) */
+.peek{position:fixed;left:0;top:0;width:min(30vw,380px);aspect-ratio:16/9;pointer-events:none;z-index:15;border-radius:4px;overflow:hidden;
+  opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .25s,transform .25s var(--ease);box-shadow:0 20px 50px rgba(0,0,0,.25);background:var(--night)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+
+/* ===== Fiche projet ===== */
+.case-part{margin-top:1.3rem}
+.case-part h4{color:var(--accent-ink);font-weight:600;margin-bottom:.4rem}
+.case-part p{max-width:68ch}
+.case-part ul.list{margin-top:.2rem}
+.case-part.result p{font-weight:600;border-left:3px solid var(--ink);padding-left:.8rem}
+.case-part .why li b{font-weight:600}
+.panel .desc{font-family:var(--display);font-size:1.2rem;line-height:1.3;letter-spacing:-.01em}
+
+/* ===== Pannes résolues ===== */
+.incidents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;padding-top:1.8rem;padding-bottom:clamp(3.5rem,8vh,6rem)}
+.incident{display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--rule);border-radius:6px;padding:1.3rem 1.3rem 1.2rem}
+.incident .tag{font:600 .7rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink)}
+.incident h3{font-family:var(--display);font-size:1.22rem;line-height:1.2;margin:.45rem 0 .9rem}
+.incident dl{display:grid;gap:.6rem}
+.incident dt{font:600 .68rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.incident dd{font-size:.92rem;margin-top:.1rem}
+.incident dd.fix{font-weight:600}
+.incident .lesson{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--rule);font-size:.9rem;font-style:italic}
+.incident a.go{margin-top:auto;padding-top:1rem;font:600 .75rem var(--mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.incident a.go:hover{color:var(--accent-ink)}
+
+/* ===== Référentiel BUT ===== */
+.but-tags{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.but-tags li{display:inline-flex;align-items:center;gap:.35rem;background:var(--night);color:var(--on-night);border-radius:99px;padding:.25rem .65rem .25rem .3rem;font:500 .74rem var(--mono)}
+.but-tags a{color:var(--night);background:var(--accent);border-radius:99px;padding:.12rem .55rem;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
+.but-tags a:hover,.but-tags a:focus-visible{background:var(--on-night)}
+.but-tags abbr{text-decoration:none;cursor:help;color:var(--on-night)}
+.but-grid{display:grid;gap:1.2rem;padding-bottom:4rem}
+.but-card{display:grid;grid-template-columns:17rem minmax(0,1fr);background:var(--paper-2);border:1px solid #bdb5a3;scroll-margin-top:4.5rem}
+.but-card header{background:var(--night);color:var(--on-night);padding:1.4rem 1.3rem;border-top:4px solid var(--accent)}
+.but-card h3{font-family:var(--display);font-size:1.9rem;line-height:1}
+.but-card header p{margin:.5rem 0 1rem;color:var(--on-night-muted);font-size:.88rem;line-height:1.35}
+.but-card header .mono{display:inline-block;color:var(--accent);font-size:.72rem}
+.but-body{padding:.4rem 1.4rem 1.2rem}
+.but-lvl{margin:1rem 0 .2rem;color:var(--muted);font-size:.7rem}
+.but-acrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:1.2rem;padding:.8rem 0;border-top:1px solid #bdb5a3}
+.but-code b{color:var(--accent-ink);font-size:.8rem}
+.but-code p{font-size:.86rem;line-height:1.35;color:var(--muted);margin-top:.15rem}
+.but-ev{list-style:none;display:grid;gap:.55rem}
+.but-ev li{display:grid;gap:.1rem}
+.but-ev span{font-weight:600;line-height:1.35}
+.but-ev a{font-size:.8rem;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.but-other{margin-top:1rem;padding-top:.8rem;border-top:1px solid #bdb5a3;font-size:.88rem}
+.but-other .mono{color:var(--muted);font-size:.7rem;margin-right:.4rem}
+.but-other a{color:var(--ink);text-decoration-color:var(--accent)}
+@media (max-width:1000px){.but-card{grid-template-columns:1fr}.but-acrow{grid-template-columns:1fr;gap:.4rem}}
+
+/* ===== Compétences ===== */
+.night .section-head{border-bottom-color:var(--on-night)}
+.night .section-head h2{color:var(--on-night)}
+.night .section-head .mono{color:var(--on-night-muted)}
+.pitch{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--night-3)}
+.pitch li{list-style:none;padding:1.6rem 1.4rem 1.8rem 0;border-right:1px solid var(--night-3)}
+.pitch li:not(:first-child){padding-left:1.4rem}
+.pitch li:last-child{border-right:0}
+.pitch b{display:block;font-family:var(--display);font-size:1.2rem;line-height:1.2;margin-bottom:.45rem}
+.pitch b::before{content:"→ ";color:var(--accent)}
+.pitch p{color:var(--on-night-muted);font-size:.92rem}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);column-gap:3rem;padding-bottom:clamp(3.5rem,8vh,6rem)}
+.skill-row{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.2rem;padding:1.3rem 0;border-bottom:1px solid var(--night-3)}
+.skill-row h3{font-family:var(--display);font-size:1.12rem;line-height:1.2;color:var(--on-night)}
+.skill-row h3 small{display:block;margin-top:.35rem;font:500 .7rem var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.skill-row ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;align-content:flex-start}
+.skill-row li{font-size:.86rem;line-height:1.3;color:var(--on-night);background:var(--night-2);border:1px solid #45443f;border-radius:99px;padding:.32rem .72rem}
+.skill-row li.core{background:var(--on-night);color:var(--ink);border-color:var(--on-night);font-weight:600}
+.legend{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;padding:1.4rem 0 .4rem;color:var(--on-night-muted);font-size:.85rem}
+.legend span::before{content:"";display:inline-block;width:.9rem;height:.9rem;border-radius:99px;vertical-align:-2px;margin-right:.45rem;border:1px solid #45443f;background:var(--night-2)}
+.legend span.core::before{background:var(--on-night);border-color:var(--on-night)}
+
+/* ===== Parcours ===== */
+.path{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--ink)}
+.path li{list-style:none;padding:1.6rem 1.2rem 1.8rem 0;border-right:1px solid var(--rule);position:relative}
+.path li:not(:first-child){padding-left:1.2rem}
+.path li:last-child{border-right:0}
+.path li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.path li:not(:first-child)::before{left:1.2rem}
+.path li.now::before{background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%, transparent)}
+.path li.goal::before{background:transparent;border:2px solid var(--ink)}
+.path .when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.path strong{display:block;font-family:var(--display);font-size:1.2rem;margin:.4rem 0 .3rem;line-height:1.15}
+.path p{font-size:.9rem;color:var(--muted)}
+
+/* ===== Contact ===== */
+.contact{padding-block:clamp(4rem,12vh,9rem)}
+.contact .mono{color:var(--on-night-muted)}
+.contact h2{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,8.5vw,8rem);line-height:.92;letter-spacing:-.045em;margin:1.2rem 0 2.4rem;max-width:13ch}
+.contact .mail{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,3.6vw,3rem);text-decoration:none;border-bottom:3px solid var(--accent);padding-bottom:.2rem;word-break:break-all}
+.contact .mail:hover{color:var(--accent)}
+.contact .links{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2.6rem}
+.contact .links a{font-family:var(--mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;color:var(--on-night)}
+.contact .links a:hover{color:var(--accent)}
+footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.2rem var(--pad) 2rem;border-top:1px solid #3a3936;color:var(--on-night-muted)}
+
+/* ===== Révélations ===== */
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js .hero h1 .line > span{transform:translateY(105%);transition:transform 1s var(--ease)}
+.js .hero.in h1 .line > span{transform:none}
+.js .hero h1 .line:nth-child(2) > span{transition-delay:.08s}
+.js .hero h1 .line:nth-child(3) > span{transition-delay:.16s}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js [data-reveal],.js .hero h1 .line > span{opacity:1;transform:none}
+  .peek{display:none}
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px){
+  .incidents{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 900px){
+  .hero{grid-template-columns:1fr}
+  .hero .facts{grid-template-columns:1fr}
+  .hero{align-items:start}
+  .domains{grid-template-columns:1fr 1fr}
+  .domain{padding-left:1.2rem!important}
+  .domain:nth-child(odd){padding-left:0!important}
+  .domain:nth-child(2){border-right:0}
+  .domain:nth-child(n+3){border-top:1px solid var(--night-3)}
+  .steps{grid-template-columns:1fr}
+  .row > button{grid-template-columns:2.6rem minmax(0,1fr) 1.6rem;gap:.8rem}
+  .row .ctx,.row .yr{display:none}
+  .panel-inner{grid-template-columns:1fr;padding-left:0;gap:1.4rem}
+  .incidents{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
+  .skill-row{grid-template-columns:1fr;gap:.7rem}
+  .pitch{grid-template-columns:1fr 1fr}
+  .pitch li{padding-left:0!important;border-right:0;border-top:1px solid var(--night-3)}
+  .pitch li:nth-child(2n){padding-left:1.2rem!important}
+  .path{grid-template-columns:1fr}
+  .path li{border-right:0;padding-left:1.8rem!important;border-left:1px solid var(--rule)}
+  .path li::before{left:-6px!important;top:1.9rem}
+  .peek{display:none}
+}
+@media (max-width: 560px){
+  .domains{grid-template-columns:1fr}
+  .domain{padding-left:0!important;border-right:0!important}
+  .domain:nth-child(n+2){border-top:1px solid var(--night-3)}
+  .top nav a:not(.cta){display:none}
+}
+
+/* ===== Moteur de compétences ===== */
+#moteur{background:var(--paper-2);padding:4.5rem 0 0;scroll-margin-top:3.5rem}
+.eng-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:end;margin-bottom:2rem}
+.eng-head h2{font-family:var(--display);font-size:clamp(2.4rem,5vw,4.6rem);line-height:.95;letter-spacing:-.03em}
+.eng-head h2 em{font-style:normal;color:var(--accent-ink)}
+.eng-head p{color:var(--muted);max-width:52ch}
+.eng-needs{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.2rem}
+.eng-needs .mono{color:var(--muted);margin-right:.3rem}
+.need{font:600 .92rem var(--sans);padding:.6rem 1rem;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.need:hover{background:var(--ink);color:var(--paper)}
+.need[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.need:active{transform:scale(.96)}
+.eng-tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.eng-search{flex:1 1 18rem;display:flex;align-items:center;gap:.5rem;background:var(--paper);border:1.5px solid var(--ink);border-radius:99px;padding:.15rem .4rem .15rem 1rem}
+.eng-search input{flex:1;border:0;background:transparent;font:500 1rem var(--sans);padding:.55rem 0;color:var(--ink);min-width:0}
+.eng-search input:focus{outline:none}
+.eng-search:focus-within{box-shadow:0 0 0 3px var(--accent)}
+.eng-clear{font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.05em;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;padding:.5rem}
+.eng-fams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem 1.6rem;padding-bottom:2.2rem}
+.eng-fam h3{font:600 .74rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.5rem}
+.eng-fam ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.sk{display:inline-flex;align-items:center;gap:.45rem;font:500 .9rem var(--sans);padding:.45rem .5rem .45rem .8rem;border-radius:99px;border:1px solid #a9a18f;background:var(--paper);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s,opacity .2s}
+.sk b{font:600 .72rem var(--mono);background:var(--paper-2);border-radius:99px;padding:.1rem .45rem}
+.sk:hover{border-color:var(--ink)}
+.sk[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+.sk[aria-pressed="true"] b{background:var(--ink);color:var(--paper)}
+.sk.dim{opacity:.35}
+.sk.pop{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.12)}}
+.eng-out{background:var(--night);color:var(--on-night);padding:2.4rem 0 3.2rem;min-height:12rem}
+.eng-empty{color:var(--on-night-muted);font-size:1.05rem;max-width:60ch}
+.eng-empty b{color:var(--on-night)}
+.eng-sum{display:flex;flex-wrap:wrap;gap:2.4rem;align-items:flex-end;padding-bottom:1.6rem;border-bottom:1px solid var(--night-3);margin-bottom:1.6rem}
+.eng-sum p{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.eng-sum p b{font:600 .9rem var(--sans);background:var(--accent);color:var(--ink);border-radius:99px;padding:.3rem .75rem}
+.eng-sum .mono{color:var(--on-night-muted);margin-right:.4rem}
+.eng-share{margin-left:auto;font:500 .76rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--on-night);background:none;border:1px solid #45443f;border-radius:99px;padding:.6rem 1rem;cursor:pointer}
+.eng-share:hover{border-color:var(--accent);color:var(--accent)}
+.eng-block{margin-top:2.2rem}
+.eng-block>header{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline;margin-bottom:1rem}
+.eng-block h3{font:700 clamp(1.5rem,2.6vw,2.1rem)/1.05 var(--display)}
+.eng-block>header p{flex-basis:100%;color:var(--accent);font-weight:600}
+.eng-block>header .mono{color:var(--on-night-muted)}
+.eng-block.combo h3::before{content:"★ ";color:var(--accent)}
+.eng-tasks{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(17.5rem,1fr));gap:.8rem}
+.task{display:flex;flex-direction:column;gap:.55rem;background:var(--night-2);border:1px solid var(--night-3);border-left:3px solid #45443f;padding:1rem 1.1rem;opacity:0;transform:translateY(14px);animation:rise .5s cubic-bezier(.2,.7,.2,1) forwards}
+.task.pro{border-left-color:var(--accent)}
+.task p{line-height:1.4}
+.task .who{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--on-night-muted)}
+.task .badge{display:inline-block;background:var(--accent);color:var(--ink);font-weight:700;border-radius:3px;padding:.05rem .35rem;margin-right:.35rem}
+.task .also{display:flex;flex-wrap:wrap;gap:.3rem}
+.task .also span{font:500 .7rem var(--mono);border:1px solid #45443f;border-radius:99px;padding:.1rem .5rem;color:var(--on-night)}
+.task .lnk{margin-top:auto;display:flex;gap:1rem;font-size:.84rem}
+.task .lnk a{color:var(--on-night);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.task{opacity:1;transform:none;animation:none}.sk.pop{animation:none}}
+@media (max-width:1000px){.eng-head{grid-template-columns:1fr}.eng-fams{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.eng-fams{grid-template-columns:1fr}.eng-share{margin-left:0}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#moteur">Aller au moteur de compétences</a>
+
+<header class="top">
+  <a class="who" href="#haut">Tao Chan-Thien-Long<span>.</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="#moteur">Compétences ⌕</a>
+    <a href="#projets">Projets</a>
+    <a href="#pannes">Pannes</a>
+    <a href="#competences">Outils</a>
+    <a href="#but">BUT</a><a href="#parcours">Parcours</a>
+    <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
+    <a class="cta" href="#contact">Me contacter</a>
+  </nav>
+</header>
+
+<main id="haut">
+  <section class="hero wrap" aria-labelledby="titre">
+    <div class="hero-main">
+      <p class="kicker mono"><span class="dot">Alternant à la CIVIS · 2026–2027</span><span>Saint-Pierre, La Réunion</span></p>
+      <h1 id="titre">
+        <span class="line"><span>Tao</span></span>
+        <span class="line"><span>Chan-Thien-Long</span></span>
+      </h1>
+      <p class="role">Administrateur réseau <em>&amp; sécurité</em> en formation, en 3ᵉ année de BUT R&amp;T Cybersécurité.</p>
+    </div>
+    <div class="hero-side">
+      <p class="bio">Bonjour&nbsp;! Curieux et rigoureux, j’aime comprendre pourquoi une configuration fonctionne,
+         la tester, puis la documenter pour qu’un collègue puisse la reprendre.</p>
+      <p class="bio">En stage au CIAS du Sud, j’ai appris que l’administration est aussi un métier humain :
+         écouter les utilisateurs, expliquer, réagir vite. Aujourd’hui, en alternance, je configure des pare-feu,
+         je gère l’annuaire et je supervise des sites.</p>
+      <ul class="facts">
+        <li><span>Formation</span><b>BUT R&amp;T Cybersécurité, IUT de La Réunion</b></li>
+        <li><span>Ensuite</span><b>Master en réseaux, en alternance</b></li>
+        <li><span>Langues</span><b>Français courant · Anglais B1</b></li>
+        <li><span>En dehors</span><b>Football, CTF, littérature japonaise</b></li>
+      </ul>
+      <div class="actions">
+        <a class="btn solid" href="#moteur">Trouver une compétence ↓</a>
+        <a class="btn" href="#projets">17 projets</a>
+        <a class="btn" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="moteur" aria-labelledby="t-moteur">
+    <div class="wrap">
+      <div class="eng-head">
+        <h2 id="t-moteur">De quoi avez-vous <em>besoin&nbsp;?</em></h2>
+        <p>Choisissez un besoin ou une ou plusieurs compétences : les tâches que j’ai réellement réalisées s’affichent,
+           regroupées par compétence, avec le projet et la preuve correspondants.</p>
+      </div>
+      <div class="eng-needs" role="group" aria-label="Besoins types"><span class="mono">Besoins types</span></div>
+      <div class="eng-tools">
+        <label class="eng-search"><span class="mono" aria-hidden="true">⌕</span>
+          <input type="search" id="eng-q" placeholder="Rechercher : Zabbix, VLAN, Active Directory, pare-feu…" aria-label="Rechercher une compétence ou un outil" autocomplete="off"></label>
+        <button type="button" class="eng-clear" id="eng-clear">Tout effacer</button>
+      </div>
+      <div class="eng-fams" id="eng-fams"></div>
+    </div>
+    <div class="eng-out" aria-live="polite"><div class="wrap" id="eng-out"></div></div>
+    <noscript><div class="wrap"><p>Le moteur nécessite JavaScript ; tous les projets restent consultables plus bas.</p></div></noscript>
+  </section>
+
+  <section class="domains wrap" aria-label="Mes domaines">
+    <a class="domain" href="#succursales" data-reveal><span class="k">01 · Commutation &amp; routage</span><h3>Relier les sites et les services</h3><p>VLAN, inter-VLAN, OSPF, plan d’adressage : des réseaux découpés proprement et documentés.</p><span class="go">Voir un projet →</span></a>
+    <a class="domain" href="#pare-feu-2niveaux" data-reveal><span class="k">02 · Pare-feu &amp; VPN</span><h3>Filtrer au plus juste</h3><p>FortiGate, Stormshield, pfSense : règles par service, DMZ et VPN IPsec entre sites.</p><span class="go">Voir un projet →</span></a>
+    <a class="domain" href="#audit-ad" data-reveal><span class="k">03 · Annuaire &amp; identité</span><h3>Tenir l’Active Directory</h3><p>GPO, LDAPS, comptes à moindre privilège, administrateurs authentifiés par l’annuaire.</p><span class="go">Voir un projet →</span></a>
+    <a class="domain" href="#stage-cias" data-reveal><span class="k">04 · Supervision</span><h3>Voir la panne avant l’utilisateur</h3><p>Zabbix, SNMP, seuils et dépendances : une alerte utile plutôt que cent.</p><span class="go">Voir un projet →</span></a>
+  </section>
+
+  <section class="night" aria-labelledby="methode">
+    <div class="method wrap">
+      <p class="mono" style="color:var(--on-night-muted)" data-reveal>Méthode</p>
+      <h2 id="methode" data-reveal>Mesurer avant. Corriger. <em>Prouver après.</em></h2>
+      <ol class="steps">
+        <li data-reveal><h3>Mesurer</h3><p>Un score, un scan, un relevé de faux positifs : je pars d’un état chiffré plutôt que d’une impression.</p></li>
+        <li data-reveal><h3>Corriger</h3><p>Moindre privilège, segmentation, durcissement : chaque changement est justifié, testé et, quand c’est possible, scripté.</p></li>
+        <li data-reveal><h3>Prouver</h3><p>Captures datées, comptes rendus, avant/après. Les limites sont écrites, pas cachées.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projets" aria-labelledby="t-projets">
+    <div class="section-head wrap">
+      <h2 id="t-projets">Projets<sup>(17)</sup></h2>
+      <div class="chips" role="group" aria-label="Filtrer les projets">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Tous</button>
+        <button class="chip" type="button" data-f="cyber" aria-pressed="false">Cybersécurité</button>
+        <button class="chip" type="button" data-f="reseaux" aria-pressed="false">Réseaux</button>
+        <button class="chip" type="button" data-f="stage" aria-pressed="false">Stage</button>
+        <button class="chip" type="button" data-f="telecom" aria-pressed="false">Télécom</button>
+        <button class="chip" type="button" data-f="dev" aria-pressed="false">Développement</button>
+      </div>
+    </div>
+    <ol class="index wrap">
+      <li class="row" id="pare-feu-2niveaux" data-cat="reseaux" data-img="img/pare-feu-2niveaux.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-pare-feu-2niveaux">
+          <span class="n">01</span>
+          <span class="t">Architecture sécurisée à deux niveaux de pare-feu<span class="metric-badge">6 zones · VPN</span></span>
+          <span class="ctx">R5.Cyber.09 · binôme</span>
+          <span class="yr">2026</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-pare-feu-2niveaux"><div><div class="panel-inner">
+          <div><figure><img src="img/pare-feu-2niveaux.svg" alt="Architecture à deux pare-feu : FortiGate en externe, Stormshield en interne, six zones" loading="lazy"></figure><ul class="tags"><li>FortiGate</li><li>Stormshield</li><li>VPN IPsec</li><li>LDAP</li><li>HAProxy</li></ul></div>
+          <div>
+            <p class="desc"><strong>FortiGate en externe, Stormshield en interne : défense en profondeur sur six zones.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-securiser">Sécuriser</a><abbr title="Mettre en œuvre des outils avancés de sécurisation d’une infrastructure du réseau">AC34.02</abbr><abbr title="Proposer une architecture sécurisée de système d’information pour une petite structure">AC34.04</abbr></li><li><a href="#but-connecter">Connecter</a><abbr title="Permettre aux collaborateurs de se connecter de manière sécurisée au système d’information de l’entreprise">AC32.04</abbr></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Concevoir et sécuriser le réseau d’une entreprise avec deux pare-feu de marques différentes : un FortiGate 60F face à Internet (NAT, VPN) et un Stormshield en interne. Le réseau est découpé en zones : DMZ, interconnexion, web, infrastructure, relais et utilisateurs.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Protéger le réseau d’une entreprise avec deux pare-feu de constructeurs différents, sans ouvrir plus que nécessaire, et le relier au réseau d’un autre groupe.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Plan d’adressage en six zones, routes statiques commentées, NAT uniquement vers Internet</li>
+                <li>Règles de filtrage au moindre privilège : objets précis par service, règle par défaut supprimée, refus journalisés</li>
+                <li>VPN IPsec site à site avec un autre groupe : seuls HTTP et HTTPS autorisés, dans les deux sens</li>
+                <li>Administrateurs nominatifs authentifiés par l’annuaire OpenLDAP, accès d’administration restreint</li>
+                <li>Double authentification : FortiToken impossible (boîtier non enregistré, diagnostic documenté), MFA par e-mail mise en place en CLI</li>
+                <li>Services : NTP (chrony), deux serveurs Apache derrière un répartiteur HAProxy</li>
+                <li>Preuves avant/après (règles, routes, journaux)</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Six zones en service, tunnel VPN IPsec monté avec le groupe partenaire et limité à HTTP/HTTPS, administrateurs authentifiés par l’annuaire avec MFA par e-mail, preuves avant/après. Reste à faire : NTP du FortiGate et nettoyage des règles Stormshield.</p></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>FortiGate en externe, Stormshield en interne</b> : imposé par le sujet ; le NAT et le VPN restent sur le pare-feu exposé, le pare-feu interne ne fait que filtrer.</li><li><b>MFA par e-mail plutôt que FortiToken</b> : le boîtier n’était pas enregistré chez Fortinet (FortiCare), donc les jetons étaient refusés. Plutôt que de renoncer à la double authentification, je l’ai activée par e-mail en CLI.</li><li><b>Pas de proxy explicite</b> : la fonction a été retirée du FortiGate 60F depuis FortiOS 7.4.4 ; le filtrage web passe par l’inspection en flux.</li><li><b>Configuration en interface web d’abord</b>, la CLI seulement quand l’interface ne le permet pas : plus facile à relire et à reprendre.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Vérifier l’enregistrement FortiCare du boîtier avant de prévoir FortiToken, régler le NTP du FortiGate dès le départ et nettoyer les règles Stormshield au fil de l’eau plutôt qu’en fin de projet.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>C’est le projet le plus proche du métier d’architecte que je vise : chaque flux doit être justifié. J’ai aussi appris à contourner une limite matérielle sans renoncer à la sécurité : quand le jeton MFA était impossible, j’ai trouvé une autre méthode et documenté pourquoi.</p></div>
+            
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="stage-cias" data-cat="stage" data-img="img/supervision-zabbix.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-stage-cias">
+          <span class="n">02</span>
+          <span class="t">Supervision réseau multi-sites avec Zabbix<span class="metric-badge">10 sites</span></span>
+          <span class="ctx">Stage · CIAS du Sud</span>
+          <span class="yr">2026</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-stage-cias"><div><div class="panel-inner">
+          <div><figure><img src="img/supervision-zabbix.svg" alt="Serveur Zabbix central relié à des proxies sur les sites distants" loading="lazy"></figure><ul class="tags"><li>Zabbix</li><li>SNMP</li><li>GNS3</li><li>Active Directory</li></ul></div>
+          <div>
+            <p class="desc"><strong>Concevoir et tester en laboratoire la supervision d’un réseau de dix sites.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-administrer">Administrer</a><abbr title="Déployer des postes clients et des solutions virtualisées adaptées à une situation donnée">AC21.03</abbr><abbr title="Déployer des services réseaux avancés">AC21.04</abbr></li><li><a href="#but-surveiller">Surveiller</a></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Le service informatique du CIAS (deux personnes) gère plus de 200 équipements répartis sur dix sites reliés en SD-WAN, sans outil de supervision : les pannes n’étaient connues que lorsque les utilisateurs les signalaient. Ma mission : choisir une solution, concevoir son architecture et la valider en laboratoire avant un déploiement réel.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Dix sites, plus de 200 équipements, un service informatique de deux personnes et aucune supervision : les pannes n’étaient connues que lorsque les utilisateurs appelaient.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Comparaison de Zabbix, PRTG et Nagios ; choix de Zabbix (open source, sans limite de capteurs)</li>
+                <li>Architecture distribuée : serveur central et proxies en mode actif sur chaque site, flux chiffrés en TLS</li>
+                <li>Dimensionnement du serveur et choix de PostgreSQL avec TimescaleDB pour l’historique</li>
+                <li>Maquette GNS3 : serveur Zabbix 7.4 sous Debian, Active Directory, poste Windows 11, switchs et routeur Cisco</li>
+                <li>Postes Windows supervisés par agent avec auto-enregistrement ; équipements Cisco par SNMP</li>
+                <li>Seuils d’alerte (CPU, mémoire, disque), notifications par e-mail et tableau de bord</li>
+                <li>Dépendances entre hôtes : une panne de routeur ne remonte qu’une seule alerte au lieu de dizaines</li>
+                <li>Recommandations pour la production : SNMPv3, HTTPS, comptes à moindre privilège, déploiement en deux phases</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Architecture validée en laboratoire GNS3 : postes Windows par agent, équipements Cisco par SNMP, alertes, tableau de bord et dépendances entre hôtes. Le proxy n’a pas pu être testé faute de ressources, et je l’ai écrit dans le rapport.</p></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>Zabbix plutôt que PRTG ou Nagios</b> : open source et sans limite de capteurs, donc sans coût qui grimpe avec le nombre d’équipements.</li><li><b>Un proxy par site, chiffré en TLS</b> : chaque site collecte localement et un seul flux sécurisé remonte au serveur central.</li><li><b>PostgreSQL avec TimescaleDB</b> pour conserver l’historique de 200 équipements sans saturer la base.</li><li><b>Dépendances entre hôtes</b> : quand un routeur tombe, une seule alerte au lieu de dizaines.</li><li><b>Déploiement en deux phases</b>, avec SNMPv3, HTTPS et comptes à moindre privilège en production.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Réserver dès le début les ressources nécessaires pour tester le proxy en laboratoire, au lieu de le laisser non testé.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>C’est le projet qui ressemble le plus au métier que je vise : partir d’un besoin réel, comparer des solutions, dessiner une architecture et la justifier. J’ai aussi appris à présenter honnêtement les limites de mon travail : faute de ressources, le proxy n’a pas pu être testé, et je l’ai documenté plutôt que caché. Un architecte doit savoir dire ce qui reste à valider.</p></div>
+            
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="audit-ad" data-cat="cyber" data-img="img/audit-ad.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-audit-ad">
+          <span class="n">03</span>
+          <span class="t">Audit et durcissement d’un Active Directory<span class="metric-badge">55 → 16</span></span>
+          <span class="ctx">R5.Cyber.10 · labo TAAF</span>
+          <span class="yr">2026</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-audit-ad"><div><div class="panel-inner">
+          <div><figure><img src="img/audit-ad.svg" alt="Jauge de score PingCastle passant de 55 à 16" loading="lazy"></figure><ul class="tags"><li>PingCastle</li><li>Active Directory</li><li>GPO</li><li>Lynis</li><li>OpenSCAP</li></ul></div>
+          <div>
+            <p class="desc"><strong>Mesurer les risques d’un domaine Windows, les corriger, puis prouver le gain.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-securiser">Sécuriser</a><abbr title="Mettre en œuvre des outils avancés de sécurisation d’une infrastructure du réseau">AC34.02</abbr><abbr title="Sécuriser les systèmes d’exploitation">AC34.03</abbr></li><li><a href="#but-surveiller">Surveiller</a><abbr title="Surveiller l’activité du système d’information">AC35.01</abbr></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Dans un laboratoire fictif (une base scientifique des TAAF) fourni par la formation Kodetis, j’ai audité puis durci l’infrastructure : un contrôleur de domaine Windows Server 2022 et des serveurs Linux. Chaque correction est appuyée par une mesure avant/après.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Un domaine Active Directory de laboratoire avec des faiblesses typiques : comptes de service trop privilégiés, mots de passe qui n’expirent jamais, LDAP sans signature.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Audit Active Directory avec PingCastle : score de risque ramené de <strong>55 à 16</strong> (plus bas = mieux)</li>
+                <li>Corrections : signature LDAP exigée, LDAPS, LAPS, séparation des comptes d’administration, comptes inactifs, GPO des contrôleurs de domaine</li>
+                <li>Conformité Linux : Lynis de 60 à 63, référentiel CIS niveau 1 avec OpenSCAP (66,84 %)</li>
+                <li>Inventaire logiciel (SBOM) et recherche de CVE avec Syft et Grype sur les images Docker</li>
+                <li>Purple team : un scan Nikto détecté par la supervision en 52 secondes, après ajout de règles de détection</li>
+                <li>Comptes rendus avec preuves datées pour chaque étape</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Score PingCastle ramené de 55 à 16 ; Lynis de 60 à 63 ; référentiel CIS niveau 1 à 66,84 % ; un scan Nikto détecté par la supervision en 52 secondes.</p></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>Corriger en cinq passes, simulées puis appliquées</b> : chaque GPO peut casser un service, donc je testais l’effet avant de l’appliquer.</li><li><b>Scripts et journal CSV horodaté</b> : chaque correction est rejouable et datée, ce qui sert de preuve.</li><li><b>Mesurer avant et après</b> avec le même outil, pour que le gain soit vérifiable et pas seulement affirmé.</li></ul></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce projet m’a appris qu’un audit n’a de valeur que s’il est mesurable : un score avant, des corrections justifiées, un score après. Il m’a aussi montré que durcir un Active Directory demande de la prudence : chaque GPO peut casser un service, il faut tester avant de généraliser.</p></div>
+            <div class="proofs"><a href="preuves/cr-audit-active-directory.pdf" target="_blank" rel="noopener">CR audit Active Directory (PDF) ↗</a><a href="preuves/cr-conformite-linux.pdf" target="_blank" rel="noopener">CR conformité Linux (PDF) ↗</a><a href="preuves/cr-scan-vulnerabilites.pdf" target="_blank" rel="noopener">CR scan de vulnérabilités (PDF) ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="observabilite-taaf" data-cat="reseaux" data-img="img/observabilite-taaf.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-observabilite-taaf">
+          <span class="n">04</span>
+          <span class="t">Supervision d’une base isolée : Zabbix, SNMP et Prometheus<span class="metric-badge">SNMP · API</span></span>
+          <span class="ctx">R5.Cyber.10 · supervision</span>
+          <span class="yr">2026</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-observabilite-taaf"><div><div class="panel-inner">
+          <div><figure><img src="img/observabilite-taaf.svg" alt="Tableau de bord de supervision avec courbes et sites distants" loading="lazy"></figure><ul class="tags"><li>Zabbix 7</li><li>SNMP</li><li>Prometheus</li><li>Grafana</li><li>Python</li></ul></div>
+          <div>
+            <p class="desc"><strong>Superviser des liaisons satellite et des équipements industriels, et écrire mon propre exporteur.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-surveiller">Surveiller</a><abbr title="Surveiller l’activité du système d’information">AC35.01</abbr><abbr title="Administrer les outils de surveillance du système d’information">AC35.04</abbr></li><li><a href="#but-programmer">Programmer</a><abbr title="Déployer et maintenir une solution informatique">AC33.04</abbr></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Premier acte de la formation Kodetis : superviser une base scientifique isolée (liaisons satellite, énergie, équipements industriels) avec Zabbix et Grafana, puis aller plus loin avec un exporteur Prometheus écrit en Python.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Superviser une base isolée : liaisons satellite, énergie et équipements industriels, où une panne non vue peut couper la base du monde.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Zabbix 7.0 avec un proxy : interrogation SNMP, débits calculés à partir des compteurs, déclencheurs avec hystérésis</li>
+                <li>Configuration entièrement scriptée par l’API JSON-RPC de Zabbix, donc rejouable</li>
+                <li>Supervision d’équipements industriels (onduleurs, groupe électrogène, wattmètre) et alerte sur déséquilibre triphasé</li>
+                <li>Télémétrie satellite dans Grafana : 7 règles d’alerte, 5 attaques simulées sur 5 détectées</li>
+                <li>Bonus : exporteur Prometheus en Python des données ouvertes d’EDF Réunion, historique reconstitué et tableau de bord de 21 panneaux</li>
+                <li>Bugs trouvés et corrigés dans les dépôts fournis (générateur de journaux, mode du proxy, simulateur SNMP)</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>5 attaques simulées sur 5 détectées dans Grafana ; une règle multi-signaux qui alerte en 1 minute là où la règle de l’énoncé avait 11 min 30 de retard ; configuration Zabbix rejouable ; exporteur EDF avec un tableau de bord de 21 panneaux.</p></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>Configurer Zabbix par son API</b> (JSON-RPC) plutôt qu’à la main : la configuration se rejoue à l’identique après une réinstallation.</li><li><b>Déclencheurs avec hystérésis</b> : une valeur qui oscille autour du seuil ne génère pas une alerte à chaque passage.</li><li><b>Exporteur en Python sans dépendance</b>, avec cache local et attente progressive entre les essais, pour ne pas surcharger la source de données ouverte.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Contrôler chaque valeur d’un fichier fourni avec la documentation officielle avant de déployer : le commentaire de ZBX_PROXYMODE était inversé.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>J’avais découvert la supervision en stage ; ici j’ai compris qu’on peut tout décrire en code : la configuration Zabbix, les tableaux de bord, l’exporteur. Corriger les bugs des dépôts fournis m’a aussi appris à ne pas faire confiance aveuglément à un outil, même pédagogique.</p></div>
+            
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="wlan-wlc" data-cat="telecom" data-img="img/wlan-wlc.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-wlan-wlc">
+          <span class="n">05</span>
+          <span class="t">Wi-Fi d’entreprise : contrôleur WLC et WPA2-Enterprise<span class="metric-badge">802.1X</span></span>
+          <span class="ctx">Packet Tracer</span>
+          <span class="yr">2026</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-wlan-wlc"><div><div class="panel-inner">
+          <div><figure><img src="img/wlan-wlc.svg" alt="Contrôleur Wi-Fi relié à des points d’accès et à un serveur RADIUS" loading="lazy"></figure><ul class="tags"><li>Cisco WLC</li><li>WPA2-Enterprise</li><li>RADIUS</li><li>802.1X</li><li>Dépannage</li></ul></div>
+          <div>
+            <p class="desc"><strong>Configurer et dépanner des réseaux Wi-Fi gérés par un contrôleur Cisco.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-connecter">Connecter</a><abbr title="Déployer un réseau d’accès sans fil pour le réseau d’entreprise en intégrant les enjeux de la sécurité">AC32.02</abbr></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Série de travaux pratiques sous Packet Tracer : déployer des réseaux Wi-Fi centralisés sur un contrôleur Cisco, puis dépanner des réseaux volontairement cassés.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Déployer un Wi-Fi d’entreprise centralisé sur un contrôleur Cisco, puis réparer des réseaux Wi-Fi volontairement cassés.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>WLAN WPA2-Enterprise authentifié par un serveur RADIUS (802.1X)</li>
+                <li>Corrections nécessaires : port RADIUS 1812, point d’accès déclaré comme client RADIUS en FlexConnect, trunk avec VLAN natif</li>
+                <li>Dépannage d’un réseau domestique et d’un réseau d’entreprise : DNS, DHCP, sécurité du SSID, SSID désactivé (7/7 points)</li>
+                <li>Comptes rendus avec captures et limites du simulateur signalées</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>WLAN WPA2-Enterprise fonctionnel avec RADIUS ; activité de dépannage validée à 7/7 (100 %).</p></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>WPA2-Enterprise (802.1X) plutôt qu’une clé partagée</b> : en entreprise, une seule clé pour tout le monde ne se révoque pas quand quelqu’un part.</li><li><b>Port RADIUS 1812</b> au lieu de l’ancien 1645 attendu par le serveur.</li><li><b>Point d’accès déclaré comme client RADIUS</b>, parce qu’en FlexConnect c’est lui qui authentifie localement.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Vérifier le port RADIUS attendu par le serveur et le VLAN natif du trunk avant de tester les clients.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Le Wi-Fi d’entreprise ne se résume pas à un mot de passe : l’authentification 802.1X fait intervenir le contrôleur, les points d’accès et le serveur RADIUS. Le dépannage m’a appris à vérifier couche par couche plutôt que de changer des réglages au hasard.</p></div>
+            <div class="proofs"><a href="preuves/cr-wlan-wpa2-enterprise.pdf" target="_blank" rel="noopener">CR WPA2-Enterprise (PDF) ↗</a><a href="preuves/cr-depannage-wlan.pdf" target="_blank" rel="noopener">CR dépannage WLAN (PDF) ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="support-cias" data-cat="stage" data-img="img/supervision-zabbix.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-support-cias">
+          <span class="n">06</span>
+          <span class="t">Support informatique sur sites distants<span class="metric-badge">~1 / jour</span></span>
+          <span class="ctx">Stage · terrain</span>
+          <span class="yr">2026</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-support-cias"><div><div class="panel-inner">
+          <div><figure><img src="img/supervision-zabbix.svg" alt="Supervision des sites du CIAS" loading="lazy"></figure><ul class="tags"><li>Support</li><li>Windows</li><li>Active Directory</li><li>Wi-Fi</li></ul></div>
+          <div>
+            <p class="desc"><strong>Maintenance et assistance aux agents, en binôme avec mon tuteur.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-administrer">Administrer</a><abbr title="Déployer des postes clients et des solutions virtualisées adaptées à une situation donnée">AC21.03</abbr><abbr title="Travailler en équipe pour développer ses compétences professionnelles">AC21.06</abbr></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>En parallèle du projet de supervision, j’ai participé au quotidien du service informatique : préparation de matériel, dépannage et déplacements sur les sites distants, à raison d’environ une intervention par jour.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Un service informatique de deux personnes pour des agents répartis sur plusieurs sites, avec des pannes du quotidien à traiter vite.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Déploiement d’un nouveau poste Windows et jonction au domaine Active Directory</li>
+                <li>Perte d’Internet sur un site : point d’accès Wi-Fi manquant, bascule des utilisateurs sur une autre borne</li>
+                <li>Application bloquée : processus figé identifié et arrêté, service rétabli</li>
+                <li>Impression impossible : pilote d’imprimante obsolète remplacé et testé</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Environ une intervention par jour : poste déployé et joint au domaine, Internet rétabli sur un site, application débloquée, impression réparée.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Je pensais faire surtout de la technique ; j’ai découvert que le support et le contact humain occupent une grande place dans un service informatique. Ce stage m’a aussi montré que je dois gagner en confiance face aux imprévus. Comprendre les problèmes des utilisateurs sur le terrain m’aidera à concevoir des réseaux pensés pour ceux qui s’en servent.</p></div>
+            
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="detection-sigma" data-cat="cyber" data-img="img/detection-sigma.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-detection-sigma">
+          <span class="n">07</span>
+          <span class="t">Detection as Code : règles Sigma et alertes Grafana<span class="metric-badge">0 faux positif</span></span>
+          <span class="ctx">R5.Cyber.10 · SIEM</span>
+          <span class="yr">2026</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-detection-sigma"><div><div class="panel-inner">
+          <div><figure><img src="img/detection-sigma.svg" alt="Règle Sigma convertie en requête LogQL et reliée à une alerte Grafana" loading="lazy"></figure><ul class="tags"><li>Sigma</li><li>Loki / LogQL</li><li>Grafana</li><li>MITRE ATT&amp;CK</li><li>Git</li></ul></div>
+          <div>
+            <p class="desc"><strong>Écrire des règles de détection versionnées, les tester et réduire les faux positifs.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-surveiller">Surveiller</a><abbr title="Surveiller l’activité du système d’information">AC35.01</abbr><abbr title="Administrer les outils de surveillance du système d’information">AC35.04</abbr></li><li><a href="#but-programmer">Programmer</a><abbr title="Mettre en place un environnement de travail collaboratif">AC33.02</abbr></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Suite du même laboratoire : construire un SIEM avec Grafana et Loki, y brancher l’authentification de l’annuaire, puis écrire des règles de détection gérées comme du code, dans un dépôt Git.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Un SIEM sans règles fiables : des alertes bruyantes que personne ne lit, et aucune vue de ce qui est réellement couvert.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Authentification unique Active Directory ↔ Nextcloud en LDAPS, groupes et dossiers par service</li>
+                <li>4 règles Sigma converties en requêtes LogQL avec pySigma (erreurs de l’énoncé repérées et corrigées)</li>
+                <li>Alertes Grafana décrites en YAML, routées selon leur gravité</li>
+                <li>Réglage des règles : faux positifs ramenés à <strong>0</strong> sur les quatre règles</li>
+                <li>Couverture MITRE ATT&amp;CK cartographiée dans Navigator ; comparaison avec le groupe Volt Typhoon (4 techniques couvertes sur 116)</li>
+                <li>Corrélation en deux étages : une alerte « kill chain » 13 s après les alertes unitaires, et les limites du moteur documentées</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Faux positifs ramenés de 3, 2, 1 et 6 à 0 sur les quatre règles ; alerte de corrélation 13 s après les alertes unitaires ; couverture comparée à Volt Typhoon (4 techniques sur 116).</p></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>LDAPS pour l’authentification unique</b> : le contrôleur de domaine exige la signature LDAP, et un échange en clair exposerait le mot de passe du compte de service.</li><li><b>Compte de service à mot de passe aléatoire</b>, jamais affiché ni écrit dans le compte rendu.</li><li><b>Règles dans Git</b> : chaque modification est versionnée et relisible.</li><li><b>Adresses de webhook jamais versionnées</b>, passées par l’environnement du conteneur.</li><li><b>Corrélation en deux étages</b> (Vector puis Loki), parce que le moteur Loki refusait la corrélation ordonnée dans le temps.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Vérifier plus tôt les limites du moteur de requêtes : Loki refusait la corrélation ordonnée, ce qui a imposé une corrélation en deux étages.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Traiter les règles de détection comme du code (versionnées, testées, relues) change tout : on sait pourquoi une alerte existe et ce qu’elle doit attraper. Comparer ma couverture à un vrai groupe d’attaquants m’a rendu humble : 4 techniques sur 116, il reste beaucoup à faire.</p></div>
+            <div class="proofs"><a href="preuves/cr-regles-sigma.pdf" target="_blank" rel="noopener">CR règles Sigma (PDF) ↗</a><a href="preuves/cr-sso-ad-nextcloud.pdf" target="_blank" rel="noopener">CR SSO AD ↔ Nextcloud (PDF) ↗</a><a href="preuves/cr-alerting-grafana.pdf" target="_blank" rel="noopener">CR alertes Grafana (PDF) ↗</a><a href="preuves/cr-couverture-mitre-correlation.pdf" target="_blank" rel="noopener">CR couverture ATT&amp;CK (PDF) ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="soc-wazuh" data-cat="cyber" data-img="img/soc-wazuh.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-soc-wazuh">
+          <span class="n">08</span>
+          <span class="t">Analyste SOC niveau 1 avec Wazuh et DFIR-IRIS<span class="metric-badge">6 tickets</span></span>
+          <span class="ctx">R5.Cyber.11 · trinôme</span>
+          <span class="yr">2026</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-soc-wazuh"><div><div class="panel-inner">
+          <div><figure><img src="img/soc-wazuh.svg" alt="Tableau de tickets SOC avec états et niveaux de criticité" loading="lazy"></figure><ul class="tags"><li>Wazuh</li><li>DFIR-IRIS</li><li>Suricata</li><li>Triage</li><li>Docker</li></ul></div>
+          <div>
+            <p class="desc"><strong>Trier de vraies alertes, ouvrir des tickets et les qualifier comme dans un SOC.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-surveiller">Surveiller</a><abbr title="Surveiller l’activité du système d’information">AC35.01</abbr><abbr title="Réagir face à un incident de sécurité">AC35.03</abbr></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>En équipe de trois, nous avons exploité le SIEM Wazuh comme un SOC de niveau 1. J’étais chargé de l’outil de tickets : choisir, installer et configurer une solution open source, puis y suivre les investigations.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Faire fonctionner un SOC de niveau 1 : trier de vraies alertes, suivre chaque investigation et passer la main à la relève.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Choix et déploiement de DFIR-IRIS (Docker) sur une machine dédiée, pour ne pas surcharger le SIEM</li>
+                <li>Configuration : 5 états de ticket (nouveau → clôturé), modèle de ticket avec 7 tâches de triage</li>
+                <li>Triage en 7 étapes sur les alertes réelles du laboratoire : valider, contextualiser, qualifier, prioriser, décider</li>
+                <li>6 tickets traités : vrais positifs, faux positifs et une investigation laissée en surveillance</li>
+                <li>Requalifications horodatées plutôt que réécrites, pour garder la trace du raisonnement</li>
+                <li>Tableau de bord SOC (12 panneaux) et relève de poste de 5 minutes</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>6 tickets traités (5 clôturés, 1 en surveillance), tableau de bord de 12 panneaux, synthèse de relève.</p></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>DFIR-IRIS</b> : il gère nativement les cas, la chronologie, les indicateurs et les preuves, et il est open source.</li><li><b>Une machine dédiée</b> : le serveur Wazuh n’avait que 2,9 Go de mémoire libre, il fallait l’isoler.</li><li><b>Un second tableau de bord</b> plutôt que modifier celui d’un camarade.</li><li><b>Requalifications horodatées</b> plutôt que réécrites : on voit le raisonnement, y compris quand je me suis trompé.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Mesurer la présence d’un agent sur son état réel (API /agents) dès le départ, et pas sur ses dernières alertes.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Le plus formateur a été de me tromper puis de le corriger : un agent que je croyais muet depuis longtemps ne l’était que 15 minutes. Garder la trace de cette requalification dans le ticket, c’est justement ce qui rend une investigation fiable.</p></div>
+            <div class="proofs"><a href="preuves/rapport-soc-n1.pdf" target="_blank" rel="noopener">Rapport SOC N1 (PDF) ↗</a><a href="preuves/synthese-releve-soc.pdf" target="_blank" rel="noopener">Synthèse de relève (PDF) ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="succursales" data-cat="reseaux" data-img="reseaux2.jpg">
+        <button type="button" aria-expanded="false" aria-controls="p-succursales">
+          <span class="n">09</span>
+          <span class="t">Réseau sécurisé avec deux succursales<span class="metric-badge">2 sites</span></span>
+          <span class="ctx">SAÉ 2.04</span>
+          <span class="yr">2025</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-succursales"><div><div class="panel-inner">
+          <div><figure><img src="reseaux2.jpg" alt="Réseau reliant deux succursales" loading="lazy"></figure><ul class="tags"><li>Cisco</li><li>Samba</li><li>pfSense</li></ul></div>
+          <div>
+            <p class="desc"><strong>Deux sites reliés, serveur Linux, postes Windows, services partagés.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-administrer">Administrer</a><abbr title="Configurer les fonctions de base du réseau local">AC11.03</abbr><abbr title="Maîtriser les rôles et les principes fondamentaux des systèmes d’exploitation afin d’interagir avec ceux-ci pour la configuration et l’administration des réseaux et services fournis">AC11.04</abbr></li><li><a href="#but-connecter">Connecter</a></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Mise en place d’un réseau d’entreprise réparti sur deux sites, Saint-Pierre et Saint-Denis, reliés par des routeurs Cisco. Un serveur Linux centralise les services et chaque utilisateur Windows 10/11 dispose de son espace privé grâce à Samba.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Relier deux sites, Saint-Pierre et Saint-Denis, et partager des services entre eux.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Interconnexion des deux sites par routeurs Cisco</li>
+                <li>Plan d’adressage et serveur DHCP</li>
+                <li>Partages Samba par utilisateur, serveur FTP, plateforme Moodle</li>
+                <li>Filtrage avec pfSense et documentation technique</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Deux sites reliés par routeurs Cisco, avec DHCP, partages Samba par utilisateur, FTP, Moodle et filtrage pfSense, documentés.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Relier deux sites m’a fait passer d’un réseau local à une vision d’ensemble : adressage cohérent, services partagés, filtrage entre les sites. J’ai retrouvé ce même défi, à plus grande échelle, avec les dix sites du CIAS pendant mon stage.</p></div>
+            <div class="proofs"><a href="https://www.canva.com/design/DAGqoT6iW6Y/EQviCl_k9c0RV4tElODBuw/edit" target="_blank" rel="noopener">Preuves du projet ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="petite-structure" data-cat="reseaux" data-img="reseaux1.png">
+        <button type="button" aria-expanded="false" aria-controls="p-petite-structure">
+          <span class="n">10</span>
+          <span class="t">Réseau d’entreprise pour une petite structure</span>
+          <span class="ctx">Infrastructure</span>
+          <span class="yr">2025</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-petite-structure"><div><div class="panel-inner">
+          <div><figure><img src="reseaux1.png" alt="Schéma du réseau d’une petite structure avec VLAN et DMZ" loading="lazy"></figure><ul class="tags"><li>VLAN</li><li>DMZ</li><li>pfSense</li></ul></div>
+          <div>
+            <p class="desc"><strong>VLAN, inter-VLAN, DMZ et filtrage pare-feu.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-administrer">Administrer</a></li><li><a href="#but-securiser">Sécuriser</a></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Conception d’un réseau d’entreprise complet, de la topologie aux tests : un VLAN par service, une DMZ pour les serveurs publics, une sortie Internet filtrée par pfSense et des règles de sécurité entre les zones.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Concevoir le réseau complet d’une petite entreprise, de la topologie aux tests.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Topologie et plan d’adressage IP</li>
+                <li>Configuration des switchs, du routeur et de l’inter-VLAN</li>
+                <li>Pare-feu pfSense et DMZ</li>
+                <li>Tests de connectivité et de filtrage de bout en bout</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Un VLAN par service, une DMZ pour les serveurs publics, sortie Internet filtrée par pfSense, testés de bout en bout.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>C’est ici que j’ai vraiment compris l’intérêt de découper un réseau en zones : un VLAN par service, une DMZ pour ce qui est exposé à Internet. Cette logique de segmentation est au cœur du métier d’architecte réseau.</p></div>
+            <div class="proofs"><a href="https://www.canva.com/design/DAGqINq4cLM/5_Z7Zsr4TUg9uA2HeSVyZQ/edit" target="_blank" rel="noopener">Preuves du projet ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="wifi" data-cat="telecom" data-img="img/wifi-audit.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-wifi">
+          <span class="n">11</span>
+          <span class="t">Audit de couverture Wi-Fi</span>
+          <span class="ctx">Audit terrain</span>
+          <span class="yr">2025</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-wifi"><div><div class="panel-inner">
+          <div><figure><img src="img/wifi-audit.svg" alt="Plan de bâtiment avec zones de couverture Wi-Fi" loading="lazy"></figure><ul class="tags"><li>Wi-Fi</li><li>Netspot</li><li>Points d’accès</li></ul></div>
+          <div>
+            <p class="desc"><strong>Enquête de terrain et analyse du signal.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-connecter">Connecter</a></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Enquête de terrain sur la zone recevant du public et sur la zone administrative, pour évaluer la qualité de la couverture Wi-Fi.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Évaluer la couverture Wi-Fi d’une zone recevant du public et d’une zone administrative.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Relevés avec Netspot</li>
+                <li>Mesure du signal et de l’atténuation</li>
+                <li>Analyse du placement des points d’accès</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Relevés NetSpot du signal et de l’atténuation, et analyse du placement des points d’accès.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Mesurer la couverture sur le terrain m’a appris qu’un plan ne suffit pas : les murs et la distance changent tout. J’ai retrouvé cette réalité en stage, quand l’absence d’une borne Wi-Fi a privé un site d’Internet.</p></div>
+            
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="pentest" data-cat="cyber" data-img="img/pentest.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-pentest">
+          <span class="n">12</span>
+          <span class="t">Test d’intrusion de bout en bout</span>
+          <span class="ctx">SAÉ 3.CYBER.04</span>
+          <span class="yr">2025</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-pentest"><div><div class="panel-inner">
+          <div><figure><img src="img/pentest.svg" alt="Terminal montrant les cinq étapes d’un test d’intrusion" loading="lazy"></figure><ul class="tags"><li>Pentest</li><li>Nmap</li><li>sqlmap</li></ul></div>
+          <div>
+            <p class="desc"><strong>De la découverte du réseau jusqu’au rapport de recommandations.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-surveiller">Surveiller</a><abbr title="Prendre en main des outils de test de pénétration réseau/système">AC25.02</abbr></li><li><a href="#but-securiser">Sécuriser</a><abbr title="Connaître les différents types d’attaque">AC24.05</abbr></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Application d’une méthodologie de test d’intrusion complète sur une plateforme cible. Chaque étape est tracée, puis les failles trouvées sont classées et accompagnées de mesures correctives dans un rapport final.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Évaluer la sécurité d’une plateforme cible comme le ferait un attaquant.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Découverte des machines (ARP) et cartographie des ports avec Nmap</li>
+                <li>Identification des technologies web avec WhatWeb et Nikto</li>
+                <li>Recherche de pages et répertoires cachés avec Gobuster</li>
+                <li>Exploitation d’une injection SQL avec sqlmap</li>
+                <li>Observation du trafic avec Wireshark</li>
+                <li>Rédaction du rapport : failles, niveau de risque, corrections</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Une injection SQL exploitée et un rapport final avec les failles classées par niveau de risque et leurs corrections.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Me mettre à la place d’un attaquant m’a fait voir le réseau autrement : chaque service exposé est une porte possible. Pour le futur architecte que je veux être, la leçon est claire : la sécurité se prévoit dès la conception, pas après coup.</p></div>
+            
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="morsen-chess" data-cat="dev" data-img="img/morsen-chess.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-morsen-chess">
+          <span class="n">13</span>
+          <span class="t">MorseN’Chess : un bras robot qui joue aux échecs<span class="metric-badge">en cours</span></span>
+          <span class="ctx">SAÉ 5.01 · groupe</span>
+          <span class="yr">2026</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-morsen-chess"><div><div class="panel-inner">
+          <div><figure><img src="img/morsen-chess.svg" alt="Bras robotisé au-dessus d’un échiquier, avec la zone atteignable" loading="lazy"></figure><ul class="tags"><li>Python</li><li>Robotique</li><li>Liaison série</li><li>Web</li><li>GitHub</li></ul></div>
+          <div>
+            <p class="desc"><strong>Piloter un bras Dobot Magician depuis une page web et le faire jouer sur un vrai plateau.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-programmer">Programmer</a><abbr title="Déployer et maintenir une solution informatique">AC33.04</abbr></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Projet de groupe : faire jouer aux échecs un bras robotisé Dobot Magician équipé d’une pince. J’ai travaillé sur le pilotage du bras, son calibrage et la mesure de ses limites réelles pour dimensionner le plateau.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Faire atteindre les 64 cases d’un échiquier à un bras Dobot sans qu’il se bloque contre ses butées.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Pilotage en Python par liaison série, avec le protocole binaire du robot, et page web de commande</li>
+                <li>Trajets sûrs : le bras monte avant chaque déplacement pour ne pas renverser les pièces</li>
+                <li>Calibrage par diagonale : deux coins enregistrés, les 64 cases calculées</li>
+                <li>Modèle géométrique (cinématique inverse) validé au dixième de degré contre le robot</li>
+                <li>Mesure des butées réelles, dont une limite couplée non documentée découverte en analysant un blocage</li>
+                <li>Plateau optimisé par calcul (17,6 cm, cases de 22 mm) et validé sur le robot ; impression 3D en cours</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Plateau de 17,6 cm validé sur le robot aux quatre coins ; modèle géométrique exact au dixième de degré. Impression 3D en cours.</p></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>17,6 cm plutôt que 18 cm</b> : sur 18 cm, le coin A8 bloquait le bras à la hauteur de prise.</li><li><b>Limites logicielles 2 à 5° avant les butées réelles</b> : toucher une butée bloque le robot, qu’il faut alors redémarrer.</li><li><b>Viser le centre des cases</b> plutôt que leurs bords pour calculer la portée : cela permet un plateau plus grand.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Vérifier la portée réelle du bras aux quatre coins avant de fixer la taille du plateau, plutôt que de partir sur 18 cm.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce projet m’a sorti du réseau, mais la démarche est la même : mesurer avant de décider. La documentation du robot ne suffisait pas, il a fallu tester ses limites pas à pas et choisir un plateau un peu plus petit mais fiable.</p></div>
+            <div class="proofs"><a href="https://github.com/Huguescy9/MorseN-Chess_SAE501" target="_blank" rel="noopener">Dépôt GitHub ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="raspberry" data-cat="reseaux" data-img="reseaux3.png">
+        <button type="button" aria-expanded="false" aria-controls="p-raspberry">
+          <span class="n">14</span>
+          <span class="t">Surveillance de la salle serveur</span>
+          <span class="ctx">IoT</span>
+          <span class="yr">2025</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-raspberry"><div><div class="panel-inner">
+          <div><figure><img src="reseaux3.png" alt="Cartes Raspberry Pi" loading="lazy"></figure><ul class="tags"><li>Raspberry Pi</li><li>Python</li><li>Linux</li></ul></div>
+          <div>
+            <p class="desc"><strong>Température et humidité relevées en continu par un Raspberry Pi 4.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-programmer">Programmer</a></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Une salle serveur trop chaude ou trop humide met le matériel en danger. Un capteur DHT câblé sur un Raspberry Pi 4 sous Linux relève ces deux valeurs, et des scripts Python les traitent et les affichent.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Une salle serveur trop chaude ou trop humide met le matériel en danger.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Câblage du capteur DHT sur les broches du Raspberry Pi</li>
+                <li>Scripts Python d’acquisition et d’affichage (Thonny)</li>
+                <li>Réflexion sur la fiabilité des mesures et la maintenance</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Température et humidité relevées en continu par un Raspberry Pi 4 et affichées par des scripts Python.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce petit projet m’a montré qu’une salle serveur ne se surveille pas seulement côté réseau : la température et l’humidité comptent aussi. C’était ma première approche de la supervision, que j’ai ensuite approfondie avec Zabbix en stage.</p></div>
+            <div class="proofs"><a href="https://www.canva.com/design/DAGb_QR8YgI/OyofmqQ5yTG50nmZPLOpOg/edit" target="_blank" rel="noopener">Preuves du projet ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="purview" data-cat="cyber" data-img="Microsoft Purview.jpg">
+        <button type="button" aria-expanded="false" aria-controls="p-purview">
+          <span class="n">15</span>
+          <span class="t">Microsoft Purview</span>
+          <span class="ctx">Protection des données</span>
+          <span class="yr">2025</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-purview"><div><div class="panel-inner">
+          <div><figure><img src="Microsoft Purview.jpg" alt="Logo de Microsoft Purview" loading="lazy"></figure><ul class="tags"><li>Microsoft 365</li><li>Classification</li><li>Conformité</li></ul></div>
+          <div>
+            <p class="desc"><strong>Classer, étiqueter et protéger les documents sensibles.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-securiser">Sécuriser</a></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Déploiement de Microsoft Purview pour reprendre la main sur les documents sensibles : repérer ce qui est confidentiel, l’étiqueter, puis appliquer des règles qui limitent les fuites et gardent une trace des accès.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Des documents sensibles sans classement ni protection contre la fuite.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Repérage et classification des documents sensibles</li>
+                <li>Création d’étiquettes de confidentialité</li>
+                <li>Stratégies de protection contre la fuite de données</li>
+                <li>Outils de conformité et traçabilité Microsoft 365</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Étiquettes de confidentialité et stratégies de protection contre la fuite de données en place, avec traçabilité Microsoft 365.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce projet m’a fait sortir des équipements réseau pour m’intéresser aux données elles-mêmes. Il m’a montré qu’une infrastructure bien conçue doit aussi protéger l’information qui y circule, pas seulement les machines.</p></div>
+            <div class="proofs"><a href="https://www.canva.com/design/DAHDvRW0vXk/UyXbA_A10IElNO8a72LYfw/edit" target="_blank" rel="noopener">Preuves du projet ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="sensibilisation" data-cat="cyber" data-img="img/sensibilisation.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-sensibilisation">
+          <span class="n">16</span>
+          <span class="t">Atelier de sensibilisation à la cybersécurité</span>
+          <span class="ctx">Facteur humain</span>
+          <span class="yr">2025</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-sensibilisation"><div><div class="panel-inner">
+          <div><figure><img src="img/sensibilisation.svg" alt="Bouclier entouré des thèmes de l’atelier" loading="lazy"></figure><ul class="tags"><li>Hygiène numérique</li><li>Phishing</li><li>Pédagogie</li></ul></div>
+          <div>
+            <p class="desc"><strong>Faire adopter les bons réflexes numériques à un public non technique.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-securiser">Sécuriser</a></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Préparation et animation d’un atelier pour un public non spécialiste. L’objectif : que chacun reparte avec quelques réflexes simples, appliqués dès le lendemain.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Faire adopter de bons réflexes numériques à un public non technique.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Choisir des mots de passe solides et utiliser un gestionnaire</li>
+                <li>Repérer un e-mail d’hameçonnage</li>
+                <li>Pourquoi faire ses mises à jour et ses sauvegardes</li>
+                <li>Supports visuels et mises en situation pendant l’atelier</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Atelier animé avec supports visuels et mises en situation : mots de passe, hameçonnage, mises à jour, sauvegardes.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Expliquer la sécurité à des non-spécialistes oblige à simplifier sans déformer. C’est une compétence dont j’aurai besoin comme architecte : présenter et défendre des choix techniques devant des personnes qui ne sont pas du métier.</p></div>
+            
+          </div>
+        </div></div></div>
+      </li>
+      <li class="row" id="pgn-chess" data-cat="dev" data-img="img/chess-pgn.svg">
+        <button type="button" aria-expanded="false" aria-controls="p-pgn-chess">
+          <span class="n">17</span>
+          <span class="t">PGN Chess</span>
+          <span class="ctx">Application</span>
+          <span class="yr">2025</span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="panel" id="p-pgn-chess"><div><div class="panel-inner">
+          <div><figure><img src="img/chess-pgn.svg" alt="Échiquier et notation PGN d’une partie" loading="lazy"></figure><ul class="tags"><li>PHP</li><li>SQL</li><li>C/C++</li></ul></div>
+          <div>
+            <p class="desc"><strong>Importer, ranger et relire des parties d’échecs.</strong></p>
+            <ul class="but-tags" aria-label="Compétences du BUT"><li><a href="#but-programmer">Programmer</a></li></ul>
+            <section class="case-part "><h4 class="mono">Contexte</h4><p>Application qui lit des fichiers de parties d’échecs au format PGN, les enregistre dans une base de données et permet de les retrouver facilement.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Retrouver facilement des parties d’échecs stockées en fichiers PGN.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Base de données SQL pour stocker les parties</li>
+                <li>Interface PHP avec recherche et filtres</li>
+                <li>Lecture des coups inspirée d’une logique C/C++</li></ul></section><section class="case-part result"><h4 class="mono">Résultat</h4><p>Parties importées dans une base SQL et consultables avec recherche et filtres.</p></section>
+            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce projet est éloigné des réseaux, mais il m’a appris à structurer des données et à découper un problème en étapes. Savoir programmer reste utile à un architecte, par exemple pour automatiser la configuration ou la supervision d’un réseau.</p></div>
+            
+          </div>
+        </div></div></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="pannes" aria-labelledby="t-pannes">
+    <div class="section-head wrap"><h2 id="t-pannes">Pannes résolues</h2><p class="mono" style="color:var(--muted)">Symptôme → cause → correction</p></div>
+    <div class="incidents wrap">
+      <article class="incident" data-reveal>
+        <span class="tag">Pare-feu · FortiGate</span>
+        <h3>La double authentification refusée</h3>
+        <dl>
+          <div><dt>Symptôme</dt><dd>Les jetons FortiToken des administrateurs étaient refusés (erreurs −7567 et −7500).</dd></div>
+          <div><dt>Cause</dt><dd>Le boîtier n’était pas enregistré chez Fortinet (FortiCare) : impossible d’activer les jetons.</dd></div>
+          <div><dt>Correction</dt><dd class="fix">MFA par e-mail configurée en CLI, vérifiée dans les journaux de connexion.</dd></div>
+        </dl>
+        <p class="lesson">Une limite matérielle ne doit pas faire tomber une mesure de sécurité : on cherche une autre voie et on documente.</p>
+        <a class="go" href="#pare-feu-2niveaux">Voir le projet →</a>
+      </article>
+      <article class="incident" data-reveal>
+        <span class="tag">Wi-Fi · WLC</span>
+        <h3>Associé au Wi-Fi, mais sans adresse IP</h3>
+        <dl>
+          <div><dt>Symptôme</dt><dd>Le client s’authentifiait en WPA2-Enterprise mais prenait une adresse automatique (APIPA).</dd></div>
+          <div><dt>Cause</dt><dd>En FlexConnect, le trafic sort par le point d’accès : le port du switch n’était pas en trunk.</dd></div>
+          <div><dt>Correction</dt><dd class="fix">Port Fa0/2 passé en trunk avec le VLAN natif 200 ; le client obtient son adresse.</dd></div>
+        </dl>
+        <p class="lesson">Une authentification réussie ne prouve pas que la couche 2 est bonne : vérifier couche par couche.</p>
+        <a class="go" href="#wlan-wlc">Voir le projet →</a>
+      </article>
+      <article class="incident" data-reveal>
+        <span class="tag">Supervision · Zabbix</span>
+        <h3>Un proxy dans le mauvais mode</h3>
+        <dl>
+          <div><dt>Symptôme</dt><dd>Le proxy Zabbix ne fonctionnait pas dans le mode passif prévu.</dd></div>
+          <div><dt>Cause</dt><dd>Dans le dépôt fourni, le commentaire de <code>ZBX_PROXYMODE</code> était inversé : 0 signifie actif, pas passif.</dd></div>
+          <div><dt>Correction</dt><dd class="fix">Valeur corrigée d’après la documentation Zabbix ; proxy passif opérationnel.</dd></div>
+        </dl>
+        <p class="lesson">Se fier à la documentation officielle plutôt qu’au commentaire d’un fichier.</p>
+        <a class="go" href="#observabilite-taaf">Voir le projet →</a>
+      </article>
+      <article class="incident" data-reveal>
+        <span class="tag">Docker · PostgreSQL</span>
+        <h3>La base ne redémarre plus après un reset</h3>
+        <dl>
+          <div><dt>Symptôme</dt><dd>Après un redémarrage forcé de la VM, le conteneur PostgreSQL ne démarrait plus.</dd></div>
+          <div><dt>Cause</dt><dd>L’image Docker était corrompue (<code>postgres -V</code> plantait) ; la RAM de l’hôte saturait et les VM passaient en swap.</dd></div>
+          <div><dt>Correction</dt><dd class="fix">Nouvelle récupération de l’image (pull) ; saturation mémoire de l’hôte identifiée.</dd></div>
+        </dl>
+        <p class="lesson">Tester le binaire seul isole vite la cause : ce n’était ni la configuration ni les données.</p>
+        <a class="go" href="#observabilite-taaf">Voir le projet →</a>
+      </article>
+      <article class="incident" data-reveal>
+        <span class="tag">SOC · Wazuh</span>
+        <h3>Un agent que je croyais muet</h3>
+        <dl>
+          <div><dt>Symptôme</dt><dd>L’agent du pare-feu OPNsense semblait silencieux depuis longtemps.</dd></div>
+          <div><dt>Cause</dt><dd>Je mesurais sa fraîcheur sur ses alertes, pas sur son signal de vie (keepalive).</dd></div>
+          <div><dt>Correction</dt><dd class="fix">Vérification par l’API <code>/agents</code> et le journal de l’agent : 15 minutes de coupure réelle. Ticket requalifié et horodaté.</dd></div>
+        </dl>
+        <p class="lesson">Choisir la bonne mesure avant de conclure, et garder la trace de l’erreur corrigée.</p>
+        <a class="go" href="#soc-wazuh">Voir le projet →</a>
+      </article>
+      <article class="incident" data-reveal>
+        <span class="tag">Robot · Dobot</span>
+        <h3>Le bras bloque sur un seul coin</h3>
+        <dl>
+          <div><dt>Symptôme</dt><dd>Sur un plateau de 18 cm, le bras se bloquait au coin A8 à la hauteur de prise.</dd></div>
+          <div><dt>Cause</dt><dd>Une limite couplée entre deux articulations (environ −55°), absente de la documentation.</dd></div>
+          <div><dt>Correction</dt><dd class="fix">Butées mesurées pas à pas, plateau recalculé à 17,6 cm et validé aux quatre coins.</dd></div>
+        </dl>
+        <p class="lesson">Quand la documentation ne suffit pas, on mesure soi-même.</p>
+        <a class="go" href="#morsen-chess">Voir le projet →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="competences" class="night" aria-labelledby="t-comp">
+    <div class="section-head wrap"><h2 id="t-comp">Compétences</h2><p class="mono">Profil administrateur réseau · pratiqué en projet ou en stage</p></div>
+    <ul class="pitch wrap" aria-label="Ce que j’apporte à un poste d’administrateur réseau">
+      <li data-reveal><b>Concevoir et documenter</b><p>Plan d’adressage, segmentation en zones, routes commentées : un réseau qu’un collègue peut reprendre.</p></li>
+      <li data-reveal><b>Filtrer au plus juste</b><p>FortiGate, Stormshield, pfSense : règles par service, refus journalisés, VPN IPsec entre sites.</p></li>
+      <li data-reveal><b>Superviser avant la panne</b><p>Zabbix et SNMP sur plusieurs sites, seuils, dépendances et alertes utiles.</p></li>
+      <li data-reveal><b>Dépanner avec méthode</b><p>De la couche 2 à la 7 : ARP, routage, DNS, règles, journaux, puis preuve de la correction.</p></li>
+    </ul>
+    <div class="wrap"><p class="legend"><span class="core">pratiqué en profondeur</span><span>utilisé en projet</span></p></div>
+    <div class="skills wrap">
+      <div class="skill-row" data-reveal><h3>Commutation &amp; routage<small>cœur de métier</small></h3><ul><li class="core">VLAN, trunk 802.1Q</li><li class="core">Inter-VLAN</li><li class="core">Routage statique</li><li class="core">OSPF</li><li class="core">Plan d’adressage, VLSM</li><li>STP</li><li>LACP</li><li>IPv6</li><li>Switchs et routeurs Cisco</li><li>Brassage en baie</li></ul></div>
+      <div class="skill-row" data-reveal><h3>Services réseau<small>cœur de métier</small></h3><ul><li class="core">DHCP</li><li class="core">DNS</li><li class="core">NAT / PAT</li><li>NTP (chrony)</li><li>Répartition de charge HAProxy</li><li>Apache</li><li>Samba</li><li>FTP</li></ul></div>
+      <div class="skill-row" data-reveal><h3>Pare-feu &amp; accès distants<small>cœur de métier</small></h3><ul><li class="core">FortiGate (FortiOS 7.4)</li><li class="core">Stormshield</li><li class="core">pfSense</li><li class="core">Matrice de flux, moindre privilège</li><li class="core">VPN IPsec site à site</li><li>ACL</li><li>DMZ et segmentation en zones</li><li>OpenVPN</li><li>Journalisation des refus</li></ul></div>
+      <div class="skill-row" data-reveal><h3>Identité &amp; annuaire<small>cœur de métier</small></h3><ul><li class="core">Active Directory</li><li class="core">GPO</li><li class="core">LDAP / LDAPS</li><li>OpenLDAP</li><li>RADIUS, 802.1X</li><li>MFA</li><li>LAPS</li><li>Admins nominatifs</li><li>Jonction de postes au domaine</li></ul></div>
+      <div class="skill-row" data-reveal><h3>Wi-Fi d’entreprise</h3><ul><li class="core">Contrôleur Cisco WLC</li><li class="core">WPA2-Enterprise</li><li>FlexConnect</li><li>WPA2-PSK</li><li>Audit de couverture (NetSpot)</li><li>Placement des points d’accès</li></ul></div>
+      <div class="skill-row" data-reveal><h3>Supervision &amp; exploitation<small>cœur de métier</small></h3><ul><li class="core">Zabbix (agents, proxy)</li><li class="core">SNMP</li><li class="core">Seuils et alertes</li><li>Dépendances entre hôtes</li><li>Prometheus</li><li>Grafana</li><li>Tableaux de bord</li><li>Wireshark</li></ul></div>
+      <div class="skill-row" data-reveal><h3>Systèmes &amp; virtualisation</h3><ul><li class="core">Windows Server 2022</li><li class="core">Linux Debian / Ubuntu</li><li>Docker Compose</li><li>VirtualBox</li><li>Vagrant</li><li>VMware</li><li>GNS3</li><li>Packet Tracer</li></ul></div>
+      <div class="skill-row" data-reveal><h3>Sécurité &amp; audit</h3><ul><li class="core">Durcissement AD (PingCastle)</li><li>Lynis</li><li>OpenSCAP (CIS)</li><li>Syft, Grype (CVE)</li><li>Nmap, Nikto</li><li>SIEM Loki / LogQL</li><li>Règles Sigma</li><li>Wazuh, Suricata</li><li>MITRE ATT&amp;CK</li></ul></div>
+      <div class="skill-row" data-reveal><h3>Automatisation</h3><ul><li class="core">Bash</li><li class="core">PowerShell</li><li class="core">Python</li><li>API Zabbix (JSON-RPC)</li><li>Git</li><li>SQL</li></ul></div>
+      <div class="skill-row" data-reveal><h3>Terrain &amp; méthode</h3><ul><li class="core">Dépannage couche par couche</li><li class="core">Documentation technique</li><li>Support utilisateurs</li><li>Déploiement de postes</li><li>Preuves avant / après</li><li>Travail en équipe</li><li>Anglais B1</li></ul></div>
+    </div>
+  </section>
+
+  <section id="but" aria-labelledby="t-but">
+    <div class="section-head wrap"><h2 id="t-but">Compétences du BUT</h2><p class="mono">R&amp;T · parcours Cybersécurité · référentiel national 2022</p></div>
+    <div class="wrap"><p class="but-note">Chaque projet est rattaché aux compétences officielles de la formation. Les apprentissages critiques (AC) ne sont cités que lorsqu’ils correspondent à l’année du projet ; pour chacun, le résultat concret qui le prouve et le projet où le vérifier.</p></div>
+    <div class="but-grid wrap">
+      <article class="but-card" id="but-administrer" data-reveal>
+        <header><h3>Administrer</h3><p>Administrer les réseaux et l’Internet</p></header>
+        <div class="but-body"><p class="but-lvl mono">Niveau 2 · Administrer un réseau</p><div class="but-acrow"><div class="but-code"><b class="mono">AC21.06</b><p>Travailler en équipe pour développer ses compétences professionnelles</p></div><ul class="but-ev"><li><span>Environ une intervention par jour dans un service informatique de deux personnes.</span><a href="#support-cias">Support informatique sur sites distants →</a></li></ul></div><div class="but-acrow"><div class="but-code"><b class="mono">AC21.04</b><p>Déployer des services réseaux avancés</p></div><ul class="but-ev"><li><span>Supervision de 10 sites : proxies Zabbix chiffrés en TLS, agents Windows, SNMP sur le Cisco, dépendances entre hôtes.</span><a href="#stage-cias">Supervision réseau multi-sites avec Zabbix →</a></li></ul></div><div class="but-acrow"><div class="but-code"><b class="mono">AC21.03</b><p>Déployer des postes clients et des solutions virtualisées adaptées à une situation donnée</p></div><ul class="but-ev"><li><span>Maquette GNS3 complète : Zabbix 7.4 sous Debian, Active Directory, Windows 11, switchs et routeur Cisco.</span><a href="#stage-cias">Supervision réseau multi-sites avec Zabbix →</a></li><li><span>Nouveau poste Windows déployé et joint au domaine Active Directory.</span><a href="#support-cias">Support informatique sur sites distants →</a></li></ul></div><p class="but-lvl mono">Niveau 1 · Assister l’administrateur du réseau</p><div class="but-acrow"><div class="but-code"><b class="mono">AC11.04</b><p>Maîtriser les rôles et les principes fondamentaux des systèmes d’exploitation afin d’interagir avec ceux-ci pour la configuration et l’administration des réseaux et services fournis</p></div><ul class="but-ev"><li><span>Partages Samba par utilisateur, serveur FTP et plateforme Moodle.</span><a href="#succursales">Réseau sécurisé avec deux succursales →</a></li></ul></div><div class="but-acrow"><div class="but-code"><b class="mono">AC11.03</b><p>Configurer les fonctions de base du réseau local</p></div><ul class="but-ev"><li><span>Deux sites reliés par routeurs Cisco, plan d’adressage et DHCP.</span><a href="#succursales">Réseau sécurisé avec deux succursales →</a></li></ul></div><p class="but-other"><span class="mono">Autres traces</span> <a href="#petite-structure">Réseau d’entreprise pour une petite structure</a></p></div>
+      </article>
+      <article class="but-card" id="but-connecter" data-reveal>
+        <header><h3>Connecter</h3><p>Connecter les entreprises et les usagers</p></header>
+        <div class="but-body"><p class="but-lvl mono">Niveau 3 · Déployer une solution de connexion ou de communication sur IP</p><div class="but-acrow"><div class="but-code"><b class="mono">AC32.04</b><p>Permettre aux collaborateurs de se connecter de manière sécurisée au système d’information de l’entreprise</p></div><ul class="but-ev"><li><span>VPN IPsec site à site limité à HTTP/HTTPS ; administrateurs authentifiés par l’annuaire avec MFA.</span><a href="#pare-feu-2niveaux">Architecture sécurisée à deux niveaux de pare-feu →</a></li></ul></div><div class="but-acrow"><div class="but-code"><b class="mono">AC32.02</b><p>Déployer un réseau d’accès sans fil pour le réseau d’entreprise en intégrant les enjeux de la sécurité</p></div><ul class="but-ev"><li><span>WLAN WPA2-Enterprise sur contrôleur Cisco avec RADIUS ; dépannage de Wi-Fi cassés validé à 7/7.</span><a href="#wlan-wlc">Wi-Fi d’entreprise : contrôleur WLC et WPA2-Enterprise →</a></li></ul></div><p class="but-other"><span class="mono">Autres traces</span> <a href="#succursales">Réseau sécurisé avec deux succursales</a> · <a href="#wifi">Audit de couverture Wi-Fi</a></p></div>
+      </article>
+      <article class="but-card" id="but-programmer" data-reveal>
+        <header><h3>Programmer</h3><p>Créer des outils et applications informatiques pour les R&T</p></header>
+        <div class="but-body"><p class="but-lvl mono">Niveau 3 · Piloter un projet de développement d’une application R&T</p><div class="but-acrow"><div class="but-code"><b class="mono">AC33.04</b><p>Déployer et maintenir une solution informatique</p></div><ul class="but-ev"><li><span>Configuration Zabbix rejouable par API ; exporteur Python et tableau de bord de 21 panneaux.</span><a href="#observabilite-taaf">Supervision d’une base isolée : Zabbix, SNMP et Prometheus →</a></li><li><span>Modèle géométrique au dixième de degré ; plateau de 17,6 cm validé sur le robot.</span><a href="#morsen-chess">MorseN’Chess : un bras robot qui joue aux échecs →</a></li></ul></div><div class="but-acrow"><div class="but-code"><b class="mono">AC33.02</b><p>Mettre en place un environnement de travail collaboratif</p></div><ul class="but-ev"><li><span>Règles Sigma versionnées dans Git, adresses de webhook gardées hors du dépôt.</span><a href="#detection-sigma">Detection as Code : règles Sigma et alertes Grafana →</a></li></ul></div><p class="but-other"><span class="mono">Autres traces</span> <a href="#raspberry">Surveillance de la salle serveur</a> · <a href="#pgn-chess">PGN Chess</a></p></div>
+      </article>
+      <article class="but-card" id="but-securiser" data-reveal>
+        <header><h3>Sécuriser</h3><p>Administrer un système d’information sécurisé</p></header>
+        <div class="but-body"><p class="but-lvl mono">Niveau 2 · Mettre en œuvre un SI sécurisé pour une petite structure</p><div class="but-acrow"><div class="but-code"><b class="mono">AC34.04</b><p>Proposer une architecture sécurisée de système d’information pour une petite structure</p></div><ul class="but-ev"><li><span>Architecture en six zones (DMZ, web, infrastructure, relais, utilisateurs, interconnexion).</span><a href="#pare-feu-2niveaux">Architecture sécurisée à deux niveaux de pare-feu →</a></li></ul></div><div class="but-acrow"><div class="but-code"><b class="mono">AC34.03</b><p>Sécuriser les systèmes d’exploitation</p></div><ul class="but-ev"><li><span>Durcissement mesuré : Lynis de 60 à 63, référentiel CIS niveau 1 à 66,84 %.</span><a href="#audit-ad">Audit et durcissement d’un Active Directory →</a></li></ul></div><div class="but-acrow"><div class="but-code"><b class="mono">AC34.02</b><p>Mettre en œuvre des outils avancés de sécurisation d’une infrastructure du réseau</p></div><ul class="but-ev"><li><span>FortiGate et Stormshield : règles au moindre privilège, règle par défaut supprimée, refus journalisés.</span><a href="#pare-feu-2niveaux">Architecture sécurisée à deux niveaux de pare-feu →</a></li><li><span>Score PingCastle ramené de 55 à 16 en cinq passes de GPO testées puis appliquées.</span><a href="#audit-ad">Audit et durcissement d’un Active Directory →</a></li></ul></div><p class="but-lvl mono">Niveau 1 · Sensibiliser aux vulnérabilités d’un SI et aux remédiations possibles</p><div class="but-acrow"><div class="but-code"><b class="mono">AC24.05</b><p>Connaître les différents types d’attaque</p></div><ul class="but-ev"><li><span>Injection SQL identifiée puis exploitée avec sqlmap.</span><a href="#pentest">Test d’intrusion de bout en bout →</a></li></ul></div><p class="but-other"><span class="mono">Autres traces</span> <a href="#petite-structure">Réseau d’entreprise pour une petite structure</a> · <a href="#purview">Microsoft Purview</a> · <a href="#sensibilisation">Atelier de sensibilisation à la cybersécurité</a></p></div>
+      </article>
+      <article class="but-card" id="but-surveiller" data-reveal>
+        <header><h3>Surveiller</h3><p>Surveiller un système d’information sécurisé</p></header>
+        <div class="but-body"><p class="but-lvl mono">Niveau 2 · Mettre en œuvre le système de surveillance d’incidents de sécurité</p><div class="but-acrow"><div class="but-code"><b class="mono">AC35.04</b><p>Administrer les outils de surveillance du système d’information</p></div><ul class="but-ev"><li><span>Règle multi-signaux qui alerte en 1 min, contre 11 min 30 pour la règle de l’énoncé.</span><a href="#observabilite-taaf">Supervision d’une base isolée : Zabbix, SNMP et Prometheus →</a></li><li><span>Faux positifs ramenés à 0 sur les quatre règles.</span><a href="#detection-sigma">Detection as Code : règles Sigma et alertes Grafana →</a></li></ul></div><div class="but-acrow"><div class="but-code"><b class="mono">AC35.03</b><p>Réagir face à un incident de sécurité</p></div><ul class="but-ev"><li><span>6 tickets DFIR-IRIS traités (5 clôturés, 1 en surveillance), synthèse de relève.</span><a href="#soc-wazuh">Analyste SOC niveau 1 avec Wazuh et DFIR-IRIS →</a></li></ul></div><div class="but-acrow"><div class="but-code"><b class="mono">AC35.01</b><p>Surveiller l’activité du système d’information</p></div><ul class="but-ev"><li><span>Scan Nikto repéré par la supervision en 52 secondes.</span><a href="#audit-ad">Audit et durcissement d’un Active Directory →</a></li><li><span>5 attaques simulées sur 5 détectées dans Grafana.</span><a href="#observabilite-taaf">Supervision d’une base isolée : Zabbix, SNMP et Prometheus →</a></li><li><span>Alerte de corrélation 13 s après les alertes unitaires.</span><a href="#detection-sigma">Detection as Code : règles Sigma et alertes Grafana →</a></li><li><span>Alertes Wazuh triées et qualifiées en tickets, en équipe de trois.</span><a href="#soc-wazuh">Analyste SOC niveau 1 avec Wazuh et DFIR-IRIS →</a></li></ul></div><p class="but-lvl mono">Niveau 1 · Prendre en main les outils de surveillance et de test du SI</p><div class="but-acrow"><div class="but-code"><b class="mono">AC25.02</b><p>Prendre en main des outils de test de pénétration réseau/système</p></div><ul class="but-ev"><li><span>Nmap, WhatWeb, Nikto, Gobuster, sqlmap, Wireshark, jusqu’au rapport classé par niveau de risque.</span><a href="#pentest">Test d’intrusion de bout en bout →</a></li></ul></div><p class="but-other"><span class="mono">Autres traces</span> <a href="#stage-cias">Supervision réseau multi-sites avec Zabbix</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="parcours" aria-labelledby="t-parcours">
+    <div class="section-head wrap"><h2 id="t-parcours">Parcours</h2></div>
+    <ol class="path wrap">
+      <li data-reveal><span class="when">2024</span><strong>Bac STI2D, option SIN</strong><p>Lycée Bois d’Olive, Saint-Pierre</p></li>
+      <li data-reveal><span class="when">2024 – 2026</span><strong>DUT Réseaux &amp; Télécoms</strong><p>IUT de La Réunion, Terre-Sainte</p></li>
+      <li data-reveal><span class="when">Avril – juin 2026</span><strong>Stage au CIAS du Sud</strong><p>Supervision Zabbix de 10 sites, support terrain</p></li>
+      <li class="now" data-reveal><span class="when">2026 – 2027 · en cours</span><strong>BUT 3 Cybersécurité, alternance CIVIS</strong><p>Audit, SIEM, SOC, pare-feu</p></li>
+      <li class="goal" data-reveal><span class="when">Ensuite</span><strong>Master en réseaux</strong><p>Objectif : architecte réseau</p></li>
+    </ol>
+  </section>
+</main>
+
+<section id="contact" class="night" aria-labelledby="t-contact">
+  <div class="contact wrap">
+    <p class="mono">Contact</p>
+    <h2 id="t-contact" data-reveal>Un poste d’admin réseau à pourvoir&nbsp;?</h2>
+    <a class="mail" href="mailto:tao.chanthienlong@gmail.com">tao.chanthienlong@gmail.com</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/tao-chan-thien-long" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="cv.pdf" target="_blank" rel="noopener">CV PDF ↗</a>
+      <a href="https://github.com/Huguescy9/MorseN-Chess_SAE501" target="_blank" rel="noopener">GitHub MorseN’Chess ↗</a>
+    </div>
+  </div>
+  <footer class="base mono"><span>© 2026 Tao Chan-Thien-Long</span><span>IUT de La Réunion · BUT R&amp;T Cybersécurité</span></footer>
+</section>
+
+<div class="peek" aria-hidden="true"><img alt=""></div>
+
+<script type="application/json" id="eng-data">{"families": [["reseau", "Réseau"], ["secu", "Sécurité"], ["supervision", "Supervision & SOC"], ["exploit", "Exploitation"], ["dev", "Automatisation & dev"], ["transverse", "Savoir-être pro"]], "skills": [{"id": "segmenter", "f": "reseau", "l": "Segmenter un réseau", "h": "Six zones séparées par deux pare-feu ; un VLAN par service avec DMZ.", "k": "vlan zone dmz segmentation adressage inter-vlan switch commutation"}, {"id": "interconnecter", "f": "reseau", "l": "Interconnecter des sites", "h": "Deux sites reliés par routeurs Cisco ; VPN IPsec avec un autre groupe.", "k": "routage routeur cisco site succursale wan interconnexion statique nat"}, {"id": "wifi", "f": "reseau", "l": "Wi-Fi d’entreprise", "h": "WPA2-Enterprise avec RADIUS ; dépannage validé à 7/7.", "k": "wifi wi-fi wlan wlc radius 802.1x ssid borne point d'accès netspot"}, {"id": "vpn", "f": "reseau", "l": "Accès distants & VPN", "h": "Tunnel IPsec site à site limité à HTTP/HTTPS.", "k": "vpn ipsec accès distant tunnel"}, {"id": "filtrer", "f": "secu", "l": "Filtrer avec un pare-feu", "h": "FortiGate, Stormshield, pfSense : règles au moindre privilège, refus journalisés.", "k": "pare-feu firewall fortigate stormshield pfsense filtrage règles"}, {"id": "identites", "f": "secu", "l": "Gérer les identités", "h": "Active Directory, LDAPS, OpenLDAP, MFA, comptes d’administration séparés.", "k": "active directory ad ldap ldaps openldap mfa authentification annuaire gpo laps sso"}, {"id": "durcir", "f": "secu", "l": "Auditer & durcir", "h": "PingCastle de 55 à 16 ; CIS niveau 1 à 66,84 %.", "k": "audit durcissement pingcastle lynis cis openscap cve sbom conformité hardening"}, {"id": "pentest", "f": "secu", "l": "Tester l’intrusion", "h": "Nmap → Gobuster → sqlmap, jusqu’au rapport classé par risque.", "k": "pentest intrusion nmap sqlmap nikto gobuster wireshark vulnérabilité offensive"}, {"id": "donnees", "f": "secu", "l": "Protéger les données", "h": "Étiquettes de confidentialité et stratégies anti-fuite Microsoft 365.", "k": "données dlp purview rgpd confidentialité microsoft 365 fuite"}, {"id": "superviser", "f": "supervision", "l": "Superviser l’infrastructure", "h": "Supervision de 10 sites conçue en stage ; 5 attaques simulées sur 5 vues.", "k": "supervision zabbix snmp prometheus grafana monitoring alerte seuil tableau de bord"}, {"id": "detecter", "f": "supervision", "l": "Détecter & corréler", "h": "4 règles Sigma à 0 faux positif ; corrélation en 13 s.", "k": "siem détection sigma logql loki corrélation mitre att&ck wazuh règles"}, {"id": "incident", "f": "supervision", "l": "Traiter un incident", "h": "6 tickets SOC traités, 5 clôturés, relève documentée.", "k": "incident soc ticket triage dfir iris investigation réponse"}, {"id": "maintenir", "f": "exploit", "l": "Maintenir & dépanner", "h": "≈ 1 intervention par jour en stage ; pannes diagnostiquées couche par couche.", "k": "maintenance dépannage support panne utilisateur poste imprimante troubleshooting helpdesk"}, {"id": "deployer", "f": "exploit", "l": "Déployer services & serveurs", "h": "DHCP, Samba, FTP, Apache + HAProxy, Docker, NTP.", "k": "serveur service dhcp samba ftp apache haproxy docker ntp linux debian windows déploiement"}, {"id": "dimensionner", "f": "exploit", "l": "Dimensionner & faire évoluer le SI", "h": "Architecture distribuée pour 10 sites et 200 équipements, déploiement en deux phases.", "k": "dimensionnement évolution architecture redimensionner capacité montée en charge production"}, {"id": "maquetter", "f": "exploit", "l": "Maquetter avant la production", "h": "Maquette GNS3 complète avant toute mise en production.", "k": "maquette gns3 packet tracer laboratoire virtualisation test docker"}, {"id": "automatiser", "f": "dev", "l": "Automatiser", "h": "Configuration Zabbix rejouable par API ; règles converties par script.", "k": "automatisation script python api json-rpc pysigma yaml git"}, {"id": "developper", "f": "dev", "l": "Développer une application", "h": "Pilotage d’un bras robot en Python ; application PHP/SQL.", "k": "développement python php sql web application robot série"}, {"id": "documenter", "f": "transverse", "l": "Documenter & prouver", "h": "Comptes rendus avec preuves datées, avant/après, limites écrites.", "k": "documentation compte rendu rapport preuve traçabilité"}, {"id": "choisir", "f": "transverse", "l": "Comparer & choisir une solution", "h": "Zabbix choisi face à PRTG et Nagios ; DFIR-IRIS choisi et isolé.", "k": "choix comparaison étude veille solution benchmark"}, {"id": "former", "f": "transverse", "l": "Former & sensibiliser", "h": "Atelier de sensibilisation pour un public non technique.", "k": "formation sensibilisation utilisateur pédagogie atelier hameçonnage"}], "needs": [["Maintenir et faire évoluer un SI", ["maintenir", "deployer", "dimensionner", "superviser"]], ["Sécuriser un réseau d’entreprise", ["filtrer", "segmenter", "vpn", "identites"]], ["Surveiller et réagir (SOC)", ["superviser", "detecter", "incident"]], ["Concevoir une infrastructure", ["segmenter", "interconnecter", "wifi", "maquetter"]], ["Auditer la sécurité", ["durcir", "pentest", "documenter"]]], "projects": {"pare-feu-2niveaux": {"ctx": "R5.Cyber.09 · binôme", "yr": "2026", "proof": "", "t": "Architecture sécurisée à deux niveaux de pare-feu", "pro": false, "res": "Six zones en service, tunnel VPN IPsec monté avec le groupe partenaire et limité à HTTP/HTTPS, administrateurs authentifiés par l’annuaire avec MFA par e-mail, preuves avant/après. Reste à faire : NTP du FortiGate et nettoyage des règles Stormshield."}, "stage-cias": {"ctx": "Stage · CIAS du Sud", "yr": "2026", "proof": "", "t": "Supervision réseau multi-sites avec Zabbix", "pro": true, "res": "Architecture validée en laboratoire GNS3 : postes Windows par agent, équipements Cisco par SNMP, alertes, tableau de bord et dépendances entre hôtes. Le proxy n’a pas pu être testé faute de ressources, et je l’ai écrit dans le rapport."}, "audit-ad": {"ctx": "R5.Cyber.10 · labo TAAF", "yr": "2026", "proof": "preuves/cr-audit-active-directory.pdf", "t": "Audit et durcissement d’un Active Directory", "pro": false, "res": "Score PingCastle ramené de 55 à 16 ; Lynis de 60 à 63 ; référentiel CIS niveau 1 à 66,84 % ; un scan Nikto détecté par la supervision en 52 secondes."}, "observabilite-taaf": {"ctx": "R5.Cyber.10 · supervision", "yr": "2026", "proof": "", "t": "Supervision d’une base isolée : Zabbix, SNMP et Prometheus", "pro": false, "res": "5 attaques simulées sur 5 détectées dans Grafana ; une règle multi-signaux qui alerte en 1 minute là où la règle de l’énoncé avait 11 min 30 de retard ; configuration Zabbix rejouable ; exporteur EDF avec un tableau de bord de 21 panneaux."}, "wlan-wlc": {"ctx": "Packet Tracer", "yr": "2026", "proof": "preuves/cr-wlan-wpa2-enterprise.pdf", "t": "Wi-Fi d’entreprise : contrôleur WLC et WPA2-Enterprise", "pro": false, "res": "WLAN WPA2-Enterprise fonctionnel avec RADIUS ; activité de dépannage validée à 7/7 (100 %)."}, "support-cias": {"ctx": "Stage · terrain", "yr": "2026", "proof": "", "t": "Support informatique sur sites distants", "pro": true, "res": "Environ une intervention par jour : poste déployé et joint au domaine, Internet rétabli sur un site, application débloquée, impression réparée."}, "detection-sigma": {"ctx": "R5.Cyber.10 · SIEM", "yr": "2026", "proof": "preuves/cr-regles-sigma.pdf", "t": "Detection as Code : règles Sigma et alertes Grafana", "pro": false, "res": "Faux positifs ramenés de 3, 2, 1 et 6 à 0 sur les quatre règles ; alerte de corrélation 13 s après les alertes unitaires ; couverture comparée à Volt Typhoon (4 techniques sur 116)."}, "soc-wazuh": {"ctx": "R5.Cyber.11 · trinôme", "yr": "2026", "proof": "preuves/rapport-soc-n1.pdf", "t": "Analyste SOC niveau 1 avec Wazuh et DFIR-IRIS", "pro": false, "res": "6 tickets traités (5 clôturés, 1 en surveillance), tableau de bord de 12 panneaux, synthèse de relève."}, "succursales": {"ctx": "SAÉ 2.04", "yr": "2025", "proof": "https://www.canva.com/design/DAGqoT6iW6Y/EQviCl_k9c0RV4tElODBuw/edit", "t": "Réseau sécurisé avec deux succursales", "pro": false, "res": "Deux sites reliés par routeurs Cisco, avec DHCP, partages Samba par utilisateur, FTP, Moodle et filtrage pfSense, documentés."}, "petite-structure": {"ctx": "Infrastructure", "yr": "2025", "proof": "https://www.canva.com/design/DAGqINq4cLM/5_Z7Zsr4TUg9uA2HeSVyZQ/edit", "t": "Réseau d’entreprise pour une petite structure", "pro": false, "res": "Un VLAN par service, une DMZ pour les serveurs publics, sortie Internet filtrée par pfSense, testés de bout en bout."}, "wifi": {"ctx": "Audit terrain", "yr": "2025", "proof": "", "t": "Audit de couverture Wi-Fi", "pro": false, "res": "Relevés NetSpot du signal et de l’atténuation, et analyse du placement des points d’accès."}, "pentest": {"ctx": "SAÉ 3.CYBER.04", "yr": "2025", "proof": "", "t": "Test d’intrusion de bout en bout", "pro": false, "res": "Une injection SQL exploitée et un rapport final avec les failles classées par niveau de risque et leurs corrections."}, "morsen-chess": {"ctx": "SAÉ 5.01 · groupe", "yr": "2026", "proof": "https://github.com/Huguescy9/MorseN-Chess_SAE501", "t": "MorseN’Chess : un bras robot qui joue aux échecs", "pro": false, "res": "Plateau de 17,6 cm validé sur le robot aux quatre coins ; modèle géométrique exact au dixième de degré. Impression 3D en cours."}, "raspberry": {"ctx": "IoT", "yr": "2025", "proof": "https://www.canva.com/design/DAGb_QR8YgI/OyofmqQ5yTG50nmZPLOpOg/edit", "t": "Surveillance de la salle serveur", "pro": false, "res": "Température et humidité relevées en continu par un Raspberry Pi 4 et affichées par des scripts Python."}, "purview": {"ctx": "Protection des données", "yr": "2025", "proof": "https://www.canva.com/design/DAHDvRW0vXk/UyXbA_A10IElNO8a72LYfw/edit", "t": "Microsoft Purview", "pro": false, "res": "Étiquettes de confidentialité et stratégies de protection contre la fuite de données en place, avec traçabilité Microsoft 365."}, "sensibilisation": {"ctx": "Facteur humain", "yr": "2025", "proof": "", "t": "Atelier de sensibilisation à la cybersécurité", "pro": false, "res": "Atelier animé avec supports visuels et mises en situation : mots de passe, hameçonnage, mises à jour, sauvegardes."}, "pgn-chess": {"ctx": "Application", "yr": "2025", "proof": "", "t": "PGN Chess", "pro": false, "res": "Parties importées dans une base SQL et consultables avec recherche et filtres."}}, "tasks": [{"p": "pare-feu-2niveaux", "x": "Plan d’adressage en six zones, routes statiques commentées, NAT uniquement vers Internet", "s": ["segmenter", "interconnecter"]}, {"p": "pare-feu-2niveaux", "x": "Règles de filtrage au moindre privilège : objets précis par service, règle par défaut supprimée, refus journalisés", "s": ["filtrer"]}, {"p": "pare-feu-2niveaux", "x": "VPN IPsec site à site avec un autre groupe : seuls HTTP et HTTPS autorisés, dans les deux sens", "s": ["vpn", "interconnecter", "filtrer"]}, {"p": "pare-feu-2niveaux", "x": "Administrateurs nominatifs authentifiés par l’annuaire OpenLDAP, accès d’administration restreint", "s": ["identites"]}, {"p": "pare-feu-2niveaux", "x": "Double authentification : FortiToken impossible (boîtier non enregistré, diagnostic documenté), MFA par e-mail mise en place en CLI", "s": ["identites", "maintenir"]}, {"p": "pare-feu-2niveaux", "x": "Services : NTP (chrony), deux serveurs Apache derrière un répartiteur HAProxy", "s": ["deployer"]}, {"p": "pare-feu-2niveaux", "x": "Preuves avant/après (règles, routes, journaux)", "s": ["documenter"]}, {"p": "stage-cias", "x": "Comparaison de Zabbix, PRTG et Nagios ; choix de Zabbix (open source, sans limite de capteurs)", "s": ["choisir", "superviser"]}, {"p": "stage-cias", "x": "Architecture distribuée : serveur central et proxies en mode actif sur chaque site, flux chiffrés en TLS", "s": ["dimensionner", "superviser"]}, {"p": "stage-cias", "x": "Dimensionnement du serveur et choix de PostgreSQL avec TimescaleDB pour l’historique", "s": ["dimensionner", "deployer"]}, {"p": "stage-cias", "x": "Maquette GNS3 : serveur Zabbix 7.4 sous Debian, Active Directory, poste Windows 11, switchs et routeur Cisco", "s": ["maquetter", "identites"]}, {"p": "stage-cias", "x": "Postes Windows supervisés par agent avec auto-enregistrement ; équipements Cisco par SNMP", "s": ["superviser", "deployer"]}, {"p": "stage-cias", "x": "Seuils d’alerte (CPU, mémoire, disque), notifications par e-mail et tableau de bord", "s": ["superviser"]}, {"p": "stage-cias", "x": "Dépendances entre hôtes : une panne de routeur ne remonte qu’une seule alerte au lieu de dizaines", "s": ["superviser", "dimensionner"]}, {"p": "stage-cias", "x": "Recommandations pour la production : SNMPv3, HTTPS, comptes à moindre privilège, déploiement en deux phases", "s": ["dimensionner", "durcir"]}, {"p": "audit-ad", "x": "Audit Active Directory avec PingCastle : score de risque ramené de 55 à 16 (plus bas = mieux)", "s": ["durcir", "identites"]}, {"p": "audit-ad", "x": "Corrections : signature LDAP exigée, LDAPS, LAPS, séparation des comptes d’administration, comptes inactifs, GPO des contrôleurs de domaine", "s": ["durcir", "identites"]}, {"p": "audit-ad", "x": "Conformité Linux : Lynis de 60 à 63, référentiel CIS niveau 1 avec OpenSCAP (66,84 %)", "s": ["durcir"]}, {"p": "audit-ad", "x": "Inventaire logiciel (SBOM) et recherche de CVE avec Syft et Grype sur les images Docker", "s": ["durcir"]}, {"p": "audit-ad", "x": "Purple team : un scan Nikto détecté par la supervision en 52 secondes, après ajout de règles de détection", "s": ["detecter", "pentest"]}, {"p": "audit-ad", "x": "Comptes rendus avec preuves datées pour chaque étape", "s": ["documenter"]}, {"p": "observabilite-taaf", "x": "Zabbix 7.0 avec un proxy : interrogation SNMP, débits calculés à partir des compteurs, déclencheurs avec hystérésis", "s": ["superviser"]}, {"p": "observabilite-taaf", "x": "Configuration entièrement scriptée par l’API JSON-RPC de Zabbix, donc rejouable", "s": ["automatiser", "superviser"]}, {"p": "observabilite-taaf", "x": "Supervision d’équipements industriels (onduleurs, groupe électrogène, wattmètre) et alerte sur déséquilibre triphasé", "s": ["superviser"]}, {"p": "observabilite-taaf", "x": "Télémétrie satellite dans Grafana : 7 règles d’alerte, 5 attaques simulées sur 5 détectées", "s": ["superviser", "detecter"]}, {"p": "observabilite-taaf", "x": "Bonus : exporteur Prometheus en Python des données ouvertes d’EDF Réunion, historique reconstitué et tableau de bord de 21 panneaux", "s": ["developper", "automatiser", "superviser"]}, {"p": "observabilite-taaf", "x": "Bugs trouvés et corrigés dans les dépôts fournis (générateur de journaux, mode du proxy, simulateur SNMP)", "s": ["maintenir"]}, {"p": "wlan-wlc", "x": "WLAN WPA2-Enterprise authentifié par un serveur RADIUS (802.1X)", "s": ["wifi", "identites"]}, {"p": "wlan-wlc", "x": "Corrections nécessaires : port RADIUS 1812, point d’accès déclaré comme client RADIUS en FlexConnect, trunk avec VLAN natif", "s": ["wifi", "maintenir"]}, {"p": "wlan-wlc", "x": "Dépannage d’un réseau domestique et d’un réseau d’entreprise : DNS, DHCP, sécurité du SSID, SSID désactivé (7/7 points)", "s": ["wifi", "maintenir"]}, {"p": "wlan-wlc", "x": "Comptes rendus avec captures et limites du simulateur signalées", "s": ["documenter", "maquetter"]}, {"p": "support-cias", "x": "Déploiement d’un nouveau poste Windows et jonction au domaine Active Directory", "s": ["maintenir", "identites", "deployer"]}, {"p": "support-cias", "x": "Perte d’Internet sur un site : point d’accès Wi-Fi manquant, bascule des utilisateurs sur une autre borne", "s": ["maintenir", "wifi"]}, {"p": "support-cias", "x": "Application bloquée : processus figé identifié et arrêté, service rétabli", "s": ["maintenir"]}, {"p": "support-cias", "x": "Impression impossible : pilote d’imprimante obsolète remplacé et testé", "s": ["maintenir"]}, {"p": "detection-sigma", "x": "Authentification unique Active Directory ↔ Nextcloud en LDAPS, groupes et dossiers par service", "s": ["identites", "deployer"]}, {"p": "detection-sigma", "x": "4 règles Sigma converties en requêtes LogQL avec pySigma (erreurs de l’énoncé repérées et corrigées)", "s": ["detecter", "automatiser"]}, {"p": "detection-sigma", "x": "Alertes Grafana décrites en YAML, routées selon leur gravité", "s": ["detecter", "automatiser"]}, {"p": "detection-sigma", "x": "Réglage des règles : faux positifs ramenés à 0 sur les quatre règles", "s": ["detecter"]}, {"p": "detection-sigma", "x": "Couverture MITRE ATT&CK cartographiée dans Navigator ; comparaison avec le groupe Volt Typhoon (4 techniques couvertes sur 116)", "s": ["detecter"]}, {"p": "detection-sigma", "x": "Corrélation en deux étages : une alerte « kill chain » 13 s après les alertes unitaires, et les limites du moteur documentées", "s": ["detecter", "documenter"]}, {"p": "soc-wazuh", "x": "Choix et déploiement de DFIR-IRIS (Docker) sur une machine dédiée, pour ne pas surcharger le SIEM", "s": ["choisir", "deployer", "incident"]}, {"p": "soc-wazuh", "x": "Configuration : 5 états de ticket (nouveau → clôturé), modèle de ticket avec 7 tâches de triage", "s": ["incident"]}, {"p": "soc-wazuh", "x": "Triage en 7 étapes sur les alertes réelles du laboratoire : valider, contextualiser, qualifier, prioriser, décider", "s": ["incident", "detecter"]}, {"p": "soc-wazuh", "x": "6 tickets traités : vrais positifs, faux positifs et une investigation laissée en surveillance", "s": ["incident"]}, {"p": "soc-wazuh", "x": "Requalifications horodatées plutôt que réécrites, pour garder la trace du raisonnement", "s": ["incident", "documenter"]}, {"p": "soc-wazuh", "x": "Tableau de bord SOC (12 panneaux) et relève de poste de 5 minutes", "s": ["superviser", "incident"]}, {"p": "succursales", "x": "Interconnexion des deux sites par routeurs Cisco", "s": ["interconnecter"]}, {"p": "succursales", "x": "Plan d’adressage et serveur DHCP", "s": ["segmenter", "deployer"]}, {"p": "succursales", "x": "Partages Samba par utilisateur, serveur FTP, plateforme Moodle", "s": ["deployer"]}, {"p": "succursales", "x": "Filtrage avec pfSense et documentation technique", "s": ["filtrer", "documenter"]}, {"p": "petite-structure", "x": "Topologie et plan d’adressage IP", "s": ["segmenter"]}, {"p": "petite-structure", "x": "Configuration des switchs, du routeur et de l’inter-VLAN", "s": ["segmenter", "interconnecter"]}, {"p": "petite-structure", "x": "Pare-feu pfSense et DMZ", "s": ["filtrer", "segmenter"]}, {"p": "petite-structure", "x": "Tests de connectivité et de filtrage de bout en bout", "s": ["maquetter"]}, {"p": "wifi", "x": "Relevés avec Netspot", "s": ["wifi"]}, {"p": "wifi", "x": "Mesure du signal et de l’atténuation", "s": ["wifi"]}, {"p": "wifi", "x": "Analyse du placement des points d’accès", "s": ["wifi", "dimensionner"]}, {"p": "pentest", "x": "Découverte des machines (ARP) et cartographie des ports avec Nmap", "s": ["pentest"]}, {"p": "pentest", "x": "Identification des technologies web avec WhatWeb et Nikto", "s": ["pentest"]}, {"p": "pentest", "x": "Recherche de pages et répertoires cachés avec Gobuster", "s": ["pentest"]}, {"p": "pentest", "x": "Exploitation d’une injection SQL avec sqlmap", "s": ["pentest"]}, {"p": "pentest", "x": "Observation du trafic avec Wireshark", "s": ["pentest"]}, {"p": "pentest", "x": "Rédaction du rapport : failles, niveau de risque, corrections", "s": ["pentest", "documenter"]}, {"p": "morsen-chess", "x": "Pilotage en Python par liaison série, avec le protocole binaire du robot, et page web de commande", "s": ["developper"]}, {"p": "morsen-chess", "x": "Trajets sûrs : le bras monte avant chaque déplacement pour ne pas renverser les pièces", "s": ["developper"]}, {"p": "morsen-chess", "x": "Calibrage par diagonale : deux coins enregistrés, les 64 cases calculées", "s": ["developper"]}, {"p": "morsen-chess", "x": "Modèle géométrique (cinématique inverse) validé au dixième de degré contre le robot", "s": ["developper"]}, {"p": "morsen-chess", "x": "Mesure des butées réelles, dont une limite couplée non documentée découverte en analysant un blocage", "s": ["maintenir"]}, {"p": "morsen-chess", "x": "Plateau optimisé par calcul (17,6 cm, cases de 22 mm) et validé sur le robot ; impression 3D en cours", "s": ["developper"]}, {"p": "raspberry", "x": "Câblage du capteur DHT sur les broches du Raspberry Pi", "s": ["developper"]}, {"p": "raspberry", "x": "Scripts Python d’acquisition et d’affichage (Thonny)", "s": ["developper", "automatiser"]}, {"p": "raspberry", "x": "Réflexion sur la fiabilité des mesures et la maintenance", "s": ["maintenir"]}, {"p": "purview", "x": "Repérage et classification des documents sensibles", "s": ["donnees"]}, {"p": "purview", "x": "Création d’étiquettes de confidentialité", "s": ["donnees"]}, {"p": "purview", "x": "Stratégies de protection contre la fuite de données", "s": ["donnees"]}, {"p": "purview", "x": "Outils de conformité et traçabilité Microsoft 365", "s": ["donnees"]}, {"p": "sensibilisation", "x": "Choisir des mots de passe solides et utiliser un gestionnaire", "s": ["former"]}, {"p": "sensibilisation", "x": "Repérer un e-mail d’hameçonnage", "s": ["former"]}, {"p": "sensibilisation", "x": "Pourquoi faire ses mises à jour et ses sauvegardes", "s": ["former"]}, {"p": "sensibilisation", "x": "Supports visuels et mises en situation pendant l’atelier", "s": ["former"]}, {"p": "pgn-chess", "x": "Base de données SQL pour stocker les parties", "s": ["developper"]}, {"p": "pgn-chess", "x": "Interface PHP avec recherche et filtres", "s": ["developper"]}, {"p": "pgn-chess", "x": "Lecture des coups inspirée d’une logique C/C++", "s": ["developper"]}]}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('eng-data').textContent);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = Object.fromEntries(D.skills.map(s => [s.id, s]));
+  const sel = new Set();
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  // besoins types
+  const needsBox = document.querySelector('.eng-needs');
+  D.needs.forEach(([label, ids]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'need'; b.textContent = label; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { sel.clear(); ids.forEach(i => sel.add(i)); update('jump'); });
+    b.dataset.ids = ids.join(',');
+    needsBox.appendChild(b);
+  });
+
+  // compétences par famille
+  const fams = document.getElementById('eng-fams');
+  D.families.forEach(([fid, flabel]) => {
+    const div = document.createElement('div'); div.className = 'eng-fam';
+    div.innerHTML = `<h3>${flabel}</h3><ul>` + D.skills.filter(s => s.f === fid).map(s =>
+      `<li><button type="button" class="sk" data-id="${s.id}" aria-pressed="false">${esc(s.l)}</button></li>`).join('') + '</ul>';
+    fams.appendChild(div);
+  });
+  const chips = [...fams.querySelectorAll('.sk')];
+  chips.forEach(c => c.addEventListener('click', () => {
+    const id = c.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id);
+    c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    update(true);
+  }));
+
+  // recherche : estompe les compétences qui ne correspondent pas
+  const q = document.getElementById('eng-q');
+  q.addEventListener('input', () => {
+    const v = norm(q.value.trim());
+    chips.forEach(c => { const s = S[c.dataset.id]; c.classList.toggle('dim', !!v && !norm(s.l + ' ' + s.k).includes(v)); });
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const hit = chips.filter(c => !c.classList.contains('dim'));
+    if (q.value.trim() && hit.length) { hit.forEach(c => sel.add(c.dataset.id)); update(true); }
+  });
+  document.getElementById('eng-clear').addEventListener('click', () => { sel.clear(); q.value = ''; chips.forEach(c => c.classList.remove('dim')); update(true); });
+
+  const out = document.getElementById('eng-out');
+  const card = (t, i, focus) => {
+    const P = D.projects[t.p];
+    const also = t.s.filter(x => sel.has(x) && x !== focus).map(x => `<span>+ ${esc(S[x].l)}</span>`).join('');
+    return `<li class="task${P.pro ? ' pro' : ''}" style="animation-delay:${Math.min(i, 12) * 55}ms">
+      <p class="who">${P.pro ? '<span class="badge">En entreprise</span>' : ''}${esc(P.ctx)} · ${P.yr}</p>
+      <p>${esc(t.x)}</p>
+      ${also ? `<div class="also">${also}</div>` : ''}
+      <p class="lnk"><a href="#${t.p}">${esc(P.t)} →</a>${P.proof ? `<a href="${P.proof}" target="_blank" rel="noopener">Preuve ↗</a>` : ''}</p>
+    </li>`;
+  };
+  const rank = (a, b) => (D.projects[b.p].pro - D.projects[a.p].pro) || (D.projects[b.p].yr - D.projects[a.p].yr);
+
+  function update(user) {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(sel.has(c.dataset.id))));
+    needsBox.querySelectorAll('.need').forEach(b => { const ids = b.dataset.ids.split(','); b.setAttribute('aria-pressed', String(ids.length === sel.size && ids.every(i => sel.has(i)))); });
+    const url = new URL(location.href); sel.size ? url.searchParams.set('c', [...sel].join(',')) : url.searchParams.delete('c');
+    history.replaceState(null, '', url.pathname + url.search + location.hash);
+    if (!sel.size) {
+      out.innerHTML = `<p class="eng-empty">Choisissez une compétence ci-dessus, ou un <b>besoin type</b>, pour voir les tâches que j’ai <b>réellement réalisées</b> en stage et en projet.</p>`;
+      return;
+    }
+    const hits = D.tasks.filter(t => t.s.some(x => sel.has(x)));
+    let html = `<div class="eng-sum"><p><span class="mono">Votre sélection</span>${[...sel].map(i => `<b>${esc(S[i].l)}</b>`).join('')}</p>
+      <button type="button" class="eng-share" id="eng-share">Copier le lien de cette sélection</button></div>`;
+    const ids = [...sel];
+    if (ids.length > 1) {
+      const combo = hits.filter(t => t.s.filter(x => sel.has(x)).length > 1).sort(rank);
+      if (combo.length) html += `<section class="eng-block combo"><header><h3>Plusieurs de vos besoins à la fois</h3></header><ul class="eng-tasks">${combo.map((t, i) => card(t, i, null)).join('')}</ul></section>`;
+    }
+    ids.forEach(id => {
+      const ts = D.tasks.filter(t => t.s.includes(id)).sort(rank);
+      html += `<section class="eng-block"><header><h3>${esc(S[id].l)}</h3><p>${esc(S[id].h)}</p></header>
+        <ul class="eng-tasks">${ts.map((t, i) => card(t, i, id)).join('')}</ul></section>`;
+    });
+    out.innerHTML = html;
+    const sh = document.getElementById('eng-share');
+    sh.addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(location.href).then(() => { sh.textContent = 'Lien copié ✓'; }); });
+    if (user === 'jump' && innerWidth < 1000) out.parentElement.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
+  }
+
+  const pre = new URLSearchParams(location.search).get('c');
+  if (pre) pre.split(',').filter(i => S[i]).forEach(i => sel.add(i));
+  update(false);
+})();
+</script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Révélations au défilement
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+  requestAnimationFrame(() => document.querySelector('.hero').classList.add('in'));
+
+  // Index : ouvrir / fermer
+  const rows = [...document.querySelectorAll('.row')];
+  const toggle = (row, open) => {
+    row.classList.toggle('open', open);
+    row.querySelector(':scope > button').setAttribute('aria-expanded', String(open));
+    history.replaceState(null, '', location.pathname + location.search + (open ? '#' + row.id : ''));
+  };
+  rows.forEach(row => row.querySelector(':scope > button').addEventListener('click', () => toggle(row, !row.classList.contains('open'))));
+  const fromHash = () => { const r = location.hash && document.getElementById(location.hash.slice(1)); if (r && r.classList.contains('row')){ toggle(r, true); r.scrollIntoView({ block: 'start', behavior: 'instant' }); } };
+  addEventListener('load', fromHash);
+  addEventListener('hashchange', fromHash);
+
+  // Filtres
+  const chips = [...document.querySelectorAll('.chip')];
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    const f = ch.dataset.f;
+    chips.forEach(x => x.setAttribute('aria-pressed', String(x === ch)));
+    rows.forEach(r => r.hidden = !(f === 'all' || r.dataset.cat === f));
+  }));
+
+  // Aperçu flottant (souris fine uniquement)
+  const peek = document.querySelector('.peek'), pimg = peek.querySelector('img');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce){
+    let x = 0, y = 0, tx = 0, ty = 0, on = false;
+    const loop = () => { x += (tx - x) * .18; y += (ty - y) * .18; peek.style.left = x + 'px'; peek.style.top = y + 'px'; if (on) requestAnimationFrame(loop); };
+    rows.forEach(row => {
+      const btn = row.querySelector(':scope > button');
+      btn.addEventListener('mouseenter', (e) => { if (row.classList.contains('open')) return; pimg.src = row.dataset.img; tx = x = e.clientX + 200; ty = y = e.clientY; on = true; peek.classList.add('on'); loop(); });
+      btn.addEventListener('mousemove', (e) => { tx = e.clientX + 220; ty = e.clientY; });
+      btn.addEventListener('mouseleave', () => { on = false; peek.classList.remove('on'); });
+      btn.addEventListener('click', () => { on = false; peek.classList.remove('on'); });
+    });
+  }
+})();
+</script>
+</body>
+</html>

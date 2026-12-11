@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="FortiGate en externe, Stormshield en interne, six zones">
+  <rect width="640" height="360" fill="#0f141b"/>
+  <g font-family="Space Mono, monospace" font-size="13" text-anchor="middle">
+    <g stroke="#9fb0c5" stroke-width="2" opacity=".8">
+      <line x1="70" y1="180" x2="170" y2="180"/><line x1="250" y1="180" x2="370" y2="180"/>
+      <line x1="210" y1="150" x2="210" y2="80"/>
+      <line x1="450" y1="180" x2="520" y2="70"/><line x1="450" y1="180" x2="520" y2="140"/>
+      <line x1="450" y1="180" x2="520" y2="220"/><line x1="450" y1="180" x2="520" y2="290"/>
+    </g>
+    <circle cx="50" cy="180" r="26" fill="#121a22" stroke="#9fb0c5"/><text x="50" y="185" fill="#9fb0c5">WAN</text>
+    <rect x="170" y="150" width="80" height="60" rx="8" fill="#121a22" stroke="#ef476f" stroke-width="2"/>
+    <text x="210" y="178" fill="#ef476f" font-weight="700">Forti</text><text x="210" y="196" fill="#9fb0c5" font-size="11">externe</text>
+    <rect x="160" y="50" width="100" height="30" rx="6" fill="#121a22" stroke="#ffd166"/><text x="210" y="70" fill="#ffd166">DMZ · LB</text>
+    <text x="310" y="168" fill="#9fb0c5" font-size="11">interco</text>
+    <rect x="370" y="150" width="80" height="60" rx="8" fill="#121a22" stroke="#7cc3ff" stroke-width="2"/>
+    <text x="410" y="178" fill="#7cc3ff" font-weight="700">Storm</text><text x="410" y="196" fill="#9fb0c5" font-size="11">interne</text>
+    <g fill="#121a22" stroke="#3ddc97"><rect x="520" y="55" width="100" height="30" rx="6"/><rect x="520" y="125" width="100" height="30" rx="6"/><rect x="520" y="205" width="100" height="30" rx="6"/><rect x="520" y="275" width="100" height="30" rx="6"/></g>
+    <g fill="#3ddc97"><text x="570" y="75">WEB</text><text x="570" y="145">INFRA</text><text x="570" y="225">RELAIS</text><text x="570" y="295">USERS</text></g>
+    <text x="130" y="300" fill="#9d7cff">VPN IPsec ⇄ groupe partenaire</text>
+    <text x="130" y="324" fill="#9fb0c5" font-size="11">admins LDAP · MFA · moindre privilège</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Bouclier entouré des thèmes de l'atelier : mots de passe, phishing, mises à jour, sauvegardes">
+  <rect width="640" height="360" fill="#0f141b"/>
+  <path d="M320 70 L410 105 V180 C410 240 370 275 320 295 C270 275 230 240 230 180 V105 Z" fill="#121a22" stroke="#7cc3ff" stroke-width="5"/>
+  <path d="M285 182 L312 208 L360 158" fill="none" stroke="#3ddc97" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Space Mono, monospace" font-size="17" fill="#e7edf5">
+    <rect x="40" y="70" width="160" height="44" rx="22" fill="none" stroke="#9fb0c5" stroke-opacity=".5"/><text x="62" y="98">Mots de passe</text>
+    <rect x="40" y="240" width="160" height="44" rx="22" fill="none" stroke="#9fb0c5" stroke-opacity=".5"/><text x="82" y="268">Phishing</text>
+    <rect x="440" y="70" width="160" height="44" rx="22" fill="none" stroke="#9fb0c5" stroke-opacity=".5"/><text x="463" y="98">Mises à jour</text>
+    <rect x="440" y="240" width="160" height="44" rx="22" fill="none" stroke="#9fb0c5" stroke-opacity=".5"/><text x="470" y="268">Sauvegardes</text>
+  </g>
+</svg>

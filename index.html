@@ -132,6 +132,8 @@ a{color:inherit}
 .panel .refl{margin-top:1.3rem;padding:1rem 1.1rem;background:var(--night);color:var(--on-night);border-left:3px solid var(--accent)}
 .panel .refl .mono{color:var(--on-night-muted)}
 .panel .refl p:first-child{margin-bottom:.35rem}
+.panel .refl p + p{margin-top:.6rem}
+.panel .refl b{display:block;font:600 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:.15rem}
 .panel .proofs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
 .panel .proofs a{font:600 .8rem var(--sans);text-decoration:none;border:1px solid var(--ink);border-radius:99px;padding:.45rem .85rem}
 .panel .proofs a:hover{background:var(--ink);color:var(--paper)}
@@ -486,7 +488,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Double authentification : FortiToken impossible (boîtier non enregistré, diagnostic documenté), MFA par e-mail mise en place en CLI</li>
                 <li>Services : NTP (chrony), deux serveurs Apache derrière un répartiteur HAProxy</li>
                 <li>Preuves avant/après (règles, routes, journaux)</li></ul></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>FortiGate en externe, Stormshield en interne</b> : imposé par le sujet ; le NAT et le VPN restent sur le pare-feu exposé, le pare-feu interne ne fait que filtrer.</li><li><b>MFA par e-mail plutôt que FortiToken</b> : le boîtier n’était pas enregistré chez Fortinet (FortiCare), donc les jetons étaient refusés. Plutôt que de renoncer à la double authentification, je l’ai activée par e-mail en CLI.</li><li><b>Pas de proxy explicite</b> : la fonction a été retirée du FortiGate 60F depuis FortiOS 7.4.4 ; le filtrage web passe par l’inspection en flux.</li><li><b>Configuration en interface web d’abord</b>, la CLI seulement quand l’interface ne le permet pas : plus facile à relire et à reprendre.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Vérifier l’enregistrement FortiCare du boîtier avant de prévoir FortiToken, régler le NTP du FortiGate dès le départ et nettoyer les règles Stormshield au fil de l’eau plutôt qu’en fin de projet.</p></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>C’est le projet le plus proche du métier d’architecte que je vise : chaque flux doit être justifié. J’ai aussi appris à contourner une limite matérielle sans renoncer à la sécurité : quand le jeton MFA était impossible, j’ai trouvé une autre méthode et documenté pourquoi.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>C’est le projet le plus proche du métier d’administrateur réseau et sécurité que je vise : chaque flux doit être justifié. J’ai aussi appris à contourner une limite matérielle sans renoncer à la sécurité : quand le jeton MFA était impossible, j’ai trouvé une autre méthode et documenté pourquoi.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -517,7 +522,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Seuils d’alerte (CPU, mémoire, disque), notifications par e-mail et tableau de bord</li>
                 <li>Dépendances entre hôtes : une panne de routeur ne remonte qu’une seule alerte au lieu de dizaines</li>
                 <li>Recommandations pour la production : SNMPv3, HTTPS, comptes à moindre privilège, déploiement en deux phases</li></ul></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>Zabbix plutôt que PRTG ou Nagios</b> : open source et sans limite de capteurs, donc sans coût qui grimpe avec le nombre d’équipements.</li><li><b>Un proxy par site, chiffré en TLS</b> : chaque site collecte localement et un seul flux sécurisé remonte au serveur central.</li><li><b>PostgreSQL avec TimescaleDB</b> pour conserver l’historique de 200 équipements sans saturer la base.</li><li><b>Dépendances entre hôtes</b> : quand un routeur tombe, une seule alerte au lieu de dizaines.</li><li><b>Déploiement en deux phases</b>, avec SNMPv3, HTTPS et comptes à moindre privilège en production.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Réserver dès le début les ressources nécessaires pour tester le proxy en laboratoire, au lieu de le laisser non testé.</p></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>C’est le projet qui ressemble le plus au métier que je vise : partir d’un besoin réel, comparer des solutions, dessiner une architecture et la justifier. J’ai aussi appris à présenter honnêtement les limites de mon travail : faute de ressources, le proxy n’a pas pu être testé, et je l’ai documenté plutôt que caché. Un architecte doit savoir dire ce qui reste à valider.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>C’est le projet qui ressemble le plus au métier que je vise : partir d’un besoin réel, comparer des solutions, concevoir une architecture et la justifier.</p>
+              <p><b>Personnellement</b>J’ai appris à présenter honnêtement les limites de mon travail : faute de ressources, le proxy n’a pas pu être testé, et je l’ai écrit plutôt que caché. Savoir dire ce qui reste à valider fait partie du métier.</p>
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -546,7 +554,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Inventaire logiciel (SBOM) et recherche de CVE avec Syft et Grype sur les images Docker</li>
                 <li>Purple team : un scan Nikto détecté par la supervision en 52 secondes, après ajout de règles de détection</li>
                 <li>Comptes rendus avec preuves datées pour chaque étape</li></ul></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>Corriger en cinq passes, simulées puis appliquées</b> : chaque GPO peut casser un service, donc je testais l’effet avant de l’appliquer.</li><li><b>Scripts et journal CSV horodaté</b> : chaque correction est rejouable et datée, ce qui sert de preuve.</li><li><b>Mesurer avant et après</b> avec le même outil, pour que le gain soit vérifiable et pas seulement affirmé.</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce projet m’a appris qu’un audit n’a de valeur que s’il est mesurable : un score avant, des corrections justifiées, un score après. Il m’a aussi montré que durcir un Active Directory demande de la prudence : chaque GPO peut casser un service, il faut tester avant de généraliser.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Ce projet m’a appris qu’un audit n’a de valeur que s’il est mesurable : un score avant, des corrections justifiées, un score après. Il m’a aussi montré que durcir un Active Directory demande de la prudence : chaque GPO peut casser un service, il faut tester avant de généraliser.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -575,7 +586,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Télémétrie satellite dans Grafana : 7 règles d’alerte, 5 attaques simulées sur 5 détectées</li>
                 <li>Bonus : exporteur Prometheus en Python des données ouvertes d’EDF Réunion, historique reconstitué et tableau de bord de 21 panneaux</li>
                 <li>Bugs trouvés et corrigés dans les dépôts fournis (générateur de journaux, mode du proxy, simulateur SNMP)</li></ul></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>Configurer Zabbix par son API</b> (JSON-RPC) plutôt qu’à la main : la configuration se rejoue à l’identique après une réinstallation.</li><li><b>Déclencheurs avec hystérésis</b> : une valeur qui oscille autour du seuil ne génère pas une alerte à chaque passage.</li><li><b>Exporteur en Python sans dépendance</b>, avec cache local et attente progressive entre les essais, pour ne pas surcharger la source de données ouverte.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Contrôler chaque valeur d’un fichier fourni avec la documentation officielle avant de déployer : le commentaire de ZBX_PROXYMODE était inversé.</p></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>J’avais découvert la supervision en stage ; ici j’ai compris qu’on peut tout décrire en code : la configuration Zabbix, les tableaux de bord, l’exporteur. Corriger les bugs des dépôts fournis m’a aussi appris à ne pas faire confiance aveuglément à un outil, même pédagogique.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>J’avais découvert la supervision en stage ; ici j’ai compris qu’on peut tout décrire en code : la configuration Zabbix, les tableaux de bord, l’exporteur. Corriger les bugs des dépôts fournis m’a aussi appris à ne pas faire confiance aveuglément à un outil, même pédagogique.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -602,7 +616,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Corrections nécessaires : port RADIUS 1812, point d’accès déclaré comme client RADIUS en FlexConnect, trunk avec VLAN natif</li>
                 <li>Dépannage d’un réseau domestique et d’un réseau d’entreprise : DNS, DHCP, sécurité du SSID, SSID désactivé (7/7 points)</li>
                 <li>Comptes rendus avec captures et limites du simulateur signalées</li></ul></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>WPA2-Enterprise (802.1X) plutôt qu’une clé partagée</b> : en entreprise, une seule clé pour tout le monde ne se révoque pas quand quelqu’un part.</li><li><b>Port RADIUS 1812</b> au lieu de l’ancien 1645 attendu par le serveur.</li><li><b>Point d’accès déclaré comme client RADIUS</b>, parce qu’en FlexConnect c’est lui qui authentifie localement.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Vérifier le port RADIUS attendu par le serveur et le VLAN natif du trunk avant de tester les clients.</p></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Le Wi-Fi d’entreprise ne se résume pas à un mot de passe : l’authentification 802.1X fait intervenir le contrôleur, les points d’accès et le serveur RADIUS. Le dépannage m’a appris à vérifier couche par couche plutôt que de changer des réglages au hasard.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Le Wi-Fi d’entreprise ne se résume pas à un mot de passe : l’authentification 802.1X fait intervenir le contrôleur, les points d’accès et le serveur RADIUS. Le dépannage m’a appris à vérifier couche par couche plutôt que de changer des réglages au hasard.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -629,7 +646,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Perte d’Internet sur un site : point d’accès Wi-Fi manquant, bascule des utilisateurs sur une autre borne</li>
                 <li>Application bloquée : processus figé identifié et arrêté, service rétabli</li>
                 <li>Impression impossible : pilote d’imprimante obsolète remplacé et testé</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Je pensais faire surtout de la technique ; j’ai découvert que le support et le contact humain occupent une grande place dans un service informatique. Ce stage m’a aussi montré que je dois gagner en confiance face aux imprévus. Comprendre les problèmes des utilisateurs sur le terrain m’aidera à concevoir des réseaux pensés pour ceux qui s’en servent.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Comprendre les problèmes des utilisateurs sur le terrain m’aidera à administrer des réseaux pensés pour ceux qui s’en servent.</p>
+              <p><b>Personnellement</b>Je pensais faire surtout de la technique ; j’ai découvert que le support et le contact humain occupent une grande place dans un service informatique. Ce stage m’a aussi montré que je dois gagner en confiance face aux imprévus.</p>
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -658,7 +678,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Réglage des règles : faux positifs ramenés à <strong>0</strong> sur les quatre règles</li>
                 <li>Couverture MITRE ATT&amp;CK cartographiée dans Navigator ; comparaison avec le groupe Volt Typhoon (4 techniques couvertes sur 116)</li>
                 <li>Corrélation en deux étages : une alerte « kill chain » 13 s après les alertes unitaires, et les limites du moteur documentées</li></ul></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>LDAPS pour l’authentification unique</b> : le contrôleur de domaine exige la signature LDAP, et un échange en clair exposerait le mot de passe du compte de service.</li><li><b>Compte de service à mot de passe aléatoire</b>, jamais affiché ni écrit dans le compte rendu.</li><li><b>Règles dans Git</b> : chaque modification est versionnée et relisible.</li><li><b>Adresses de webhook jamais versionnées</b>, passées par l’environnement du conteneur.</li><li><b>Corrélation en deux étages</b> (Vector puis Loki), parce que le moteur Loki refusait la corrélation ordonnée dans le temps.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Vérifier plus tôt les limites du moteur de requêtes : Loki refusait la corrélation ordonnée, ce qui a imposé une corrélation en deux étages.</p></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Traiter les règles de détection comme du code (versionnées, testées, relues) change tout : on sait pourquoi une alerte existe et ce qu’elle doit attraper. Comparer ma couverture à un vrai groupe d’attaquants m’a rendu humble : 4 techniques sur 116, il reste beaucoup à faire.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Traiter les règles de détection comme du code (versionnées, testées, relues) change tout : on sait pourquoi une alerte existe et ce qu’elle doit attraper.</p>
+              <p><b>Personnellement</b>Comparer ma couverture à un vrai groupe d’attaquants m’a rendu humble : 4 techniques sur 116, il reste beaucoup à faire.</p>
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -687,7 +710,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>6 tickets traités : vrais positifs, faux positifs et une investigation laissée en surveillance</li>
                 <li>Requalifications horodatées plutôt que réécrites, pour garder la trace du raisonnement</li>
                 <li>Tableau de bord SOC (12 panneaux) et relève de poste de 5 minutes</li></ul></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>DFIR-IRIS</b> : il gère nativement les cas, la chronologie, les indicateurs et les preuves, et il est open source.</li><li><b>Une machine dédiée</b> : le serveur Wazuh n’avait que 2,9 Go de mémoire libre, il fallait l’isoler.</li><li><b>Un second tableau de bord</b> plutôt que modifier celui d’un camarade.</li><li><b>Requalifications horodatées</b> plutôt que réécrites : on voit le raisonnement, y compris quand je me suis trompé.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Mesurer la présence d’un agent sur son état réel (API /agents) dès le départ, et pas sur ses dernières alertes.</p></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Le plus formateur a été de me tromper puis de le corriger : un agent que je croyais muet depuis longtemps ne l’était que 15 minutes. Garder la trace de cette requalification dans le ticket, c’est justement ce qui rend une investigation fiable.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Garder la trace d’une requalification dans le ticket, plutôt que la réécrire, c’est ce qui rend une investigation fiable.</p>
+              <p><b>Personnellement</b>Le plus formateur a été de me tromper puis de le corriger : un agent que je croyais muet depuis longtemps ne l’était que depuis 15 minutes.</p>
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -714,7 +740,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Plan d’adressage et serveur DHCP</li>
                 <li>Partages Samba par utilisateur, serveur FTP, plateforme Moodle</li>
                 <li>Filtrage avec pfSense et documentation technique</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Relier deux sites m’a fait passer d’un réseau local à une vision d’ensemble : adressage cohérent, services partagés, filtrage entre les sites. J’ai retrouvé ce même défi, à plus grande échelle, avec les dix sites du CIAS pendant mon stage.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Relier deux sites m’a fait passer d’un réseau local à une vision d’ensemble : adressage cohérent, services partagés, filtrage entre les sites. J’ai retrouvé ce même défi, à plus grande échelle, avec les dix sites du CIAS pendant mon stage.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -741,7 +770,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Configuration des switchs, du routeur et de l’inter-VLAN</li>
                 <li>Pare-feu pfSense et DMZ</li>
                 <li>Tests de connectivité et de filtrage de bout en bout</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>C’est ici que j’ai vraiment compris l’intérêt de découper un réseau en zones : un VLAN par service, une DMZ pour ce qui est exposé à Internet. Cette logique de segmentation est au cœur du métier d’architecte réseau.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>C’est ici que j’ai vraiment compris l’intérêt de découper un réseau en zones : un VLAN par service, une DMZ pour ce qui est exposé à Internet. Cette logique de segmentation est au cœur de l’administration d’un réseau.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -767,7 +799,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
             <section class="case-part "><h4 class="mono">Contexte</h4><p>Enquête de terrain sur la zone recevant du public et sur la zone administrative, pour évaluer la qualité de la couverture Wi-Fi.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Évaluer la couverture Wi-Fi d’une zone recevant du public et d’une zone administrative.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Relevés avec Netspot</li>
                 <li>Mesure du signal et de l’atténuation</li>
                 <li>Analyse du placement des points d’accès</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Mesurer la couverture sur le terrain m’a appris qu’un plan ne suffit pas : les murs et la distance changent tout. J’ai retrouvé cette réalité en stage, quand l’absence d’une borne Wi-Fi a privé un site d’Internet.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Mesurer la couverture sur le terrain m’a appris qu’un plan ne suffit pas : les murs et la distance changent tout. J’ai retrouvé cette réalité en stage, quand l’absence d’une borne Wi-Fi a privé un site d’Internet.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -796,7 +831,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Exploitation d’une injection SQL avec sqlmap</li>
                 <li>Observation du trafic avec Wireshark</li>
                 <li>Rédaction du rapport : failles, niveau de risque, corrections</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Me mettre à la place d’un attaquant m’a fait voir le réseau autrement : chaque service exposé est une porte possible. Pour le futur architecte que je veux être, la leçon est claire : la sécurité se prévoit dès la conception, pas après coup.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Me mettre à la place d’un attaquant m’a fait voir le réseau autrement : chaque service exposé est une porte possible. La leçon est claire : la sécurité se prévoit dès la conception, pas après coup.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -825,7 +863,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Modèle géométrique (cinématique inverse) validé au dixième de degré contre le robot</li>
                 <li>Mesure des butées réelles, dont une limite couplée non documentée découverte en analysant un blocage</li>
                 <li>Plateau optimisé par calcul (17,6 cm, cases de 22 mm) et validé sur le robot ; impression 3D en cours</li></ul></section><section class="case-part "><h4 class="mono">Pourquoi ces choix</h4><ul class="list why"><li><b>17,6 cm plutôt que 18 cm</b> : sur 18 cm, le coin A8 bloquait le bras à la hauteur de prise.</li><li><b>Limites logicielles 2 à 5° avant les butées réelles</b> : toucher une butée bloque le robot, qu’il faut alors redémarrer.</li><li><b>Viser le centre des cases</b> plutôt que leurs bords pour calculer la portée : cela permet un plateau plus grand.</li></ul></section><section class="case-part "><h4 class="mono">Ce que je ferais autrement</h4><p>Vérifier la portée réelle du bras aux quatre coins avant de fixer la taille du plateau, plutôt que de partir sur 18 cm.</p></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce projet m’a sorti du réseau, mais la démarche est la même : mesurer avant de décider. La documentation du robot ne suffisait pas, il a fallu tester ses limites pas à pas et choisir un plateau un peu plus petit mais fiable.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Ce projet m’a sorti du réseau, mais la démarche est la même : mesurer avant de décider. La documentation du robot ne suffisait pas, il a fallu tester ses limites pas à pas et choisir un plateau un peu plus petit mais fiable.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -851,7 +892,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
             <section class="case-part "><h4 class="mono">Contexte</h4><p>Une salle serveur trop chaude ou trop humide met le matériel en danger. Un capteur DHT câblé sur un Raspberry Pi 4 sous Linux relève ces deux valeurs, et des scripts Python les traitent et les affichent.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Une salle serveur trop chaude ou trop humide met le matériel en danger.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Câblage du capteur DHT sur les broches du Raspberry Pi</li>
                 <li>Scripts Python d’acquisition et d’affichage (Thonny)</li>
                 <li>Réflexion sur la fiabilité des mesures et la maintenance</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce petit projet m’a montré qu’une salle serveur ne se surveille pas seulement côté réseau : la température et l’humidité comptent aussi. C’était ma première approche de la supervision, que j’ai ensuite approfondie avec Zabbix en stage.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Ce petit projet m’a montré qu’une salle serveur ne se surveille pas seulement côté réseau : la température et l’humidité comptent aussi. C’était ma première approche de la supervision, que j’ai ensuite approfondie avec Zabbix en stage.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -878,7 +922,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Création d’étiquettes de confidentialité</li>
                 <li>Stratégies de protection contre la fuite de données</li>
                 <li>Outils de conformité et traçabilité Microsoft 365</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce projet m’a fait sortir des équipements réseau pour m’intéresser aux données elles-mêmes. Il m’a montré qu’une infrastructure bien conçue doit aussi protéger l’information qui y circule, pas seulement les machines.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Ce projet m’a fait sortir des équipements réseau pour m’intéresser aux données elles-mêmes. Il m’a montré qu’une infrastructure bien conçue doit aussi protéger l’information qui y circule, pas seulement les machines.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -905,7 +952,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
                 <li>Repérer un e-mail d’hameçonnage</li>
                 <li>Pourquoi faire ses mises à jour et ses sauvegardes</li>
                 <li>Supports visuels et mises en situation pendant l’atelier</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Expliquer la sécurité à des non-spécialistes oblige à simplifier sans déformer. C’est une compétence dont j’aurai besoin comme architecte : présenter et défendre des choix techniques devant des personnes qui ne sont pas du métier.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Expliquer la sécurité à des non-spécialistes oblige à simplifier sans déformer. C’est une compétence dont j’aurai besoin comme administrateur : présenter et défendre des choix techniques devant des personnes qui ne sont pas du métier.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
@@ -931,7 +981,10 @@ footer.base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;p
             <section class="case-part "><h4 class="mono">Contexte</h4><p>Application qui lit des fichiers de parties d’échecs au format PGN, les enregistre dans une base de données et permet de les retrouver facilement.</p></section><section class="case-part "><h4 class="mono">Problème</h4><p>Retrouver facilement des parties d’échecs stockées en fichiers PGN.</p></section><section class="case-part "><h4 class="mono">Ce que j’ai fait</h4><ul class="list"><li>Base de données SQL pour stocker les parties</li>
                 <li>Interface PHP avec recherche et filtres</li>
                 <li>Lecture des coups inspirée d’une logique C/C++</li></ul></section>
-            <div class="refl"><p class="mono">Ce que j’en retiens</p><p>Ce projet est éloigné des réseaux, mais il m’a appris à structurer des données et à découper un problème en étapes. Savoir programmer reste utile à un architecte, par exemple pour automatiser la configuration ou la supervision d’un réseau.</p></div>
+            <div class="refl"><p class="mono">Ce que ça m’a apporté</p>
+              <p><b>Techniquement</b>Ce projet est éloigné des réseaux, mais il m’a appris à structurer des données et à découper un problème en étapes. Savoir programmer reste utile à un administrateur réseau, par exemple pour automatiser la configuration ou la supervision.</p>
+              
+            </div>
           </div>
         </div></div></div>
       </li>
